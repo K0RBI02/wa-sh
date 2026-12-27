@@ -1,4 +1,4 @@
-"""Sensoren je Maschine: Status, Fertig um, Restzeit, Fortschritt, Programm."""
+"""Sensors per machine: status, finishes at, time remaining, progress, program."""
 
 from __future__ import annotations
 

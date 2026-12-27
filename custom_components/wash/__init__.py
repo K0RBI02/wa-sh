@@ -1,8 +1,8 @@
-"""wa:sh – Waschmaschine und Trockner aus der wa:sh-App in Home Assistant.
+"""wa:sh – washer and dryer from the wa:sh app in Home Assistant.
 
-Die App meldet Start, Programm und Endzeit per Webhook direkt an diese
-Integration – ohne Zwischenserver. Die Integration kennt damit selbst den
-Zeitpunkt „fertig“ und meldet ihn auch, wenn das Handy gerade aus ist.
+The app reports start, program and end time straight to this integration
+via webhook – no relay server. The integration therefore knows on its own
+when a machine is done and reports it even if the phone is switched off.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ type WashConfigEntry = ConfigEntry[WashData]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Kopplungs-Endpunkt einmalig bereitstellen."""
+    """Register the pairing endpoint once."""
     async_register_view(hass)
     async_setup_services(hass)
     return True
@@ -60,12 +60,12 @@ async def async_unload_entry(hass: HomeAssistant, entry: WashConfigEntry) -> boo
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: WashConfigEntry) -> None:
-    """Beim Löschen: Cloud-Adresse und gespeicherten Zustand mit aufräumen."""
+    """On removal: also clean up the cloud address and the stored state."""
     if entry.data.get(CONF_CLOUDHOOK_URL) and "cloud" in hass.config.components:
         try:
-            from homeassistant.components import cloud  # noqa: PLC0415 – nur wenn Cloud aktiv
+            from homeassistant.components import cloud  # noqa: PLC0415 – only if cloud is active
 
             await cloud.async_delete_cloudhook(hass, entry.data[CONF_WEBHOOK_ID])
-        except Exception:  # noqa: BLE001 – Aufräumen darf das Löschen nicht blockieren
+        except Exception:  # noqa: BLE001 – cleanup must not block the removal
             pass
     await WashData(hass, entry).async_remove()

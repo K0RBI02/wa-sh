@@ -1,0 +1,18 @@
+Pralka stoi w piwnicy albo we wspólnej pralni i łatwo o niej zapomnieć. wa:sh włącza minutnik, przypomina na czas i mówi, kiedy iść po pranie.
+
+<b>To takie proste</b>
+1. Włącz – wybierz urządzenie i ulubiony program albo ustaw własny czas
+2. Tylko spokojnie – pozostały czas i postęp zawsze na widoku, przypomnienie 10 minut przed końcem
+3. Idź po pranie – powiadomienie, gdy jest gotowe, i ponaglenie, jeśli nadal tam leży
+
+<b>Poza tym</b>
+• Pralka i suszarka działają niezależnie, także jednocześnie
+• Stałe powiadomienie z odliczaniem i paskiem postępu, Live Update na Androidzie 16
+• Widżet na ekran główny z obydwoma urządzeniami
+• Start za pomocą naklejki NFC na pralce
+• Powiadomienia dla każdego urządzenia, każdy rodzaj ustawiany osobno
+• Szybki start prosto z ikony aplikacji
+• Opcjonalnie: integracja z Home Assistant
+• Bez reklam, bez konta, bez śledzenia
+
+Po polsku, angielsku, niemiecku, hiszpańsku, francusku, włosku, niderlandzku i portugalsku.

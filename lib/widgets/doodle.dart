@@ -5,10 +5,10 @@ import 'package:path_drawing/path_drawing.dart';
 
 import '../theme.dart';
 
-/// Wie sich ein Teil eines Doodles bewegt. Alles bewusst dezent.
+/// How a part of a doodle moves. All deliberately subtle.
 enum DoodleAnim { none, bob, spin, tumble, ring, buzz, hum, nudge }
 
-/// Ein Strich oder eine Fläche eines Doodles (Koordinaten im viewBox-System).
+/// A stroke or a shape of a doodle (coordinates in the viewBox system).
 class DoodlePart {
   DoodlePart.path(
     String d, {
@@ -46,15 +46,15 @@ class DoodlePart {
     this.delay = 0,
   }) : _build = (() => Path()..addRRect(RRect.fromLTRBR(x, y, x + w, y + h, Radius.circular(radius))));
 
-  /// Weißer Punkt ohne Kontur (die kleinen Sprenkel in den schwarzen Flächen).
+  /// White dot without an outline (the small speckles in the black areas).
   factory DoodlePart.dot(double cx, double cy, double r) =>
       DoodlePart.circle(cx, cy, r, fill: Pal.day.white, stroke: null);
 
   final Path Function() _build;
   late final Path path = _build();
   final Color? fill;
-  /// Platzhalter für „Strichfarbe der Doodles“ – wird erst beim Zeichnen
-  /// aufgelöst, damit hell/dunkel wechseln kann.
+  /// Placeholder for “the doodles' stroke colour” – only resolved while
+  /// painting, so light/dark can switch.
   static const inkStroke = Color(0x01000000);
 
   final Color? stroke;
@@ -62,7 +62,7 @@ class DoodlePart {
   final DoodleAnim anim;
   final Offset? pivot;
 
-  /// Versatz in Sekunden, damit z. B. drei Striche nacheinander wippen.
+  /// Offset in seconds, e.g. so three strokes bob one after another.
   final double delay;
 }
 
@@ -72,8 +72,8 @@ class DoodleDef {
   final List<DoodlePart> parts;
 }
 
-/// Zeichnet ein Doodle und spielt seine Animationen in Schleife ab.
-/// Bei „Bewegung reduzieren“ bleibt alles stehen.
+/// Draws a doodle and plays its animations in a loop.
+/// With “reduce motion” everything stands still.
 class Doodle extends StatefulWidget {
   const Doodle(this.def, {super.key, required this.width});
 
@@ -84,7 +84,7 @@ class Doodle extends StatefulWidget {
   State<Doodle> createState() => _DoodleState();
 }
 
-/// Gemeinsame Schleifenlänge: alle Einzelperioden passen glatt hinein.
+/// Shared loop length: every single period fits into it evenly.
 const double _loopSeconds = 9.6;
 
 class _DoodleState extends State<Doodle> with SingleTickerProviderStateMixin {
@@ -166,7 +166,7 @@ class _DoodlePainter extends CustomPainter {
       if (p.fill != null) {
         canvas.drawPath(p.path, Paint()..color = _alpha(p.fill!, opacity));
       }
-      // Doodles stehen immer auf Pastell → immer die dunkle Strichfarbe.
+      // Doodles always sit on pastel → always the dark stroke colour.
       final stroke = p.stroke == DoodlePart.inkStroke ? Pal.day.doodle : p.stroke;
       if (stroke != null) {
         canvas.drawPath(
@@ -196,7 +196,7 @@ class _DoodlePainter extends CustomPainter {
     return x < 0 ? x + 1 : x;
   }
 
-  /// 0 → 1 → 0, weich (wie ease-in-out hin und zurück).
+  /// 0 → 1 → 0, soft (like ease-in-out back and forth).
   static double _wave(double s, double period) => 0.5 - 0.5 * math.cos(2 * math.pi * _phase(s, period));
 
   static double _deg(double d) => d * math.pi / 180;

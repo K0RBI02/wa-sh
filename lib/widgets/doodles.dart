@@ -3,15 +3,15 @@ import 'package:flutter/painting.dart';
 import '../theme.dart';
 import 'doodle.dart';
 
-// Die Doodles aus dem Prototyp, Strich für Strich übernommen.
-// Große Illustrationen: viewBox 230 × 196. Kacheln auf dem Start: 108 × 104.
+// The doodles, stroke by stroke.
+// Large illustrations: viewBox 230 × 196. Tiles on the home screen: 108 × 104.
 
 typedef P = DoodlePart;
 
 const _big = Size(230, 196);
 const _tile = Size(108, 104);
 
-// ── Schritt 1 ──────────────────────────────────────────────
+// ── Step 1 ─────────────────────────────────────────────────
 
 DoodleDef washerStart(Color accent) => DoodleDef(_big, [
       P.path('M98 12 L101 21', width: 3, anim: DoodleAnim.bob),
@@ -57,7 +57,7 @@ DoodleDef dryerStart(Color accent) => DoodleDef(_big, [
       P.path('M20 120 Q8 132 22 140 Q34 146 26 160 Q20 170 32 176', width: 3),
     ]);
 
-// ── Schritt 2 ──────────────────────────────────────────────
+// ── Step 2 ─────────────────────────────────────────────────
 
 DoodleDef machineRunning(Color accent) => DoodleDef(_big, [
       P.path('M84 14 L88 23 M100 9 L101 19 M116 13 L113 22', width: 3),
@@ -80,7 +80,7 @@ DoodleDef machineRunning(Color accent) => DoodleDef(_big, [
       P.path('M176 132 Q192 124 196 140 Q200 156 214 150', width: 3),
     ]);
 
-// ── Schritt 3 ──────────────────────────────────────────────
+// ── Step 3 ─────────────────────────────────────────────────
 
 const _bell = Offset(195, 10);
 
@@ -103,7 +103,7 @@ DoodleDef laundryDone(Color accent) => DoodleDef(_big, [
       P.path('M24 60 L30 54 M20 46 L28 46 M26 34 L31 40', width: 3),
     ]);
 
-// ── Kacheln auf dem Startscreen ────────────────────────────
+// ── Tiles on the home screen ───────────────────────────────
 
 const _tileBody = 'M22 20 Q22 17 25 17 L83 16 Q87 16 87 20 L88 94 Q88 98 84 98 L25 99 Q21 99 21 95 Z';
 

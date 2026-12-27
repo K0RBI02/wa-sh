@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sprachen der App – Android 13+ zeigt sie unter Einstellungen → Apps → wa:sh → Sprache. -->
+<!-- Languages of the app – Android 13+ lists them under Settings → Apps → wa:sh → Language. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
-    <locale android:name="de"/>
     <locale android:name="en"/>
+    <locale android:name="en-US"/>
+    <locale android:name="de"/>
+    <locale android:name="es"/>
+    <locale android:name="fr"/>
+    <locale android:name="it"/>
+    <locale android:name="nl"/>
+    <locale android:name="pl"/>
+    <locale android:name="pt-BR"/>
 </locale-config>

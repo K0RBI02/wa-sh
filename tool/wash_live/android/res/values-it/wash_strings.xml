@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “Running” notification -->
+    <string name="wash_live_washer">Lavatrice</string>
+    <string name="wash_live_dryer">Asciugatrice</string>
+    <string name="wash_live_running">In funzione</string>
+    <string name="wash_live_running_desc">Avviso fisso con tempo rimanente e avanzamento.</string>
+    <string name="wash_live_done_at">Finisce alle %1$s · %2$s</string>
+    <string name="wash_live_minutes">%1$d min</string>
+    <string name="wash_live_already_done">Già finito</string>
+    <string name="wash_live_overview">Panoramica</string>
+
+    <!-- Home screen widget -->
+    <string name="wash_widget_description">Lavatrice e asciugatrice a colpo d’occhio</string>
+    <string name="wash_widget_wash">Lavare</string>
+    <string name="wash_widget_dry">Asciugare</string>
+    <string name="wash_widget_done_at">fine %1$s</string>
+    <string name="wash_widget_done">Finito!</string>
+    <string name="wash_widget_collect">Ritira il bucato</string>
+    <string name="wash_widget_free">libera</string>
+    <string name="wash_widget_tap">Tocca: avvia programma 1</string>
+</resources>

@@ -1,4 +1,4 @@
-"""Zustand von Waschmaschine und Trockner – empfängt den Webhook der App."""
+"""State of washer and dryer – receives the app's webhook."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from aiohttp import web
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 from homeassistant.helpers.event import (
     async_track_point_in_utc_time,
@@ -25,7 +26,6 @@ from .const import (
     EVENT_COLLECTED,
     EVENT_FINISHED,
     EVENT_STARTED,
-    MACHINE_NAMES,
     MACHINES,
     PROGRESS_INTERVAL,
     STATE_FINISHED,
@@ -40,19 +40,19 @@ _LOGGER = logging.getLogger(__name__)
 
 @dataclass
 class MachineState:
-    """Was die App zuletzt gemeldet hat."""
+    """What the app reported last."""
 
     state: str = STATE_IDLE
     program: str | None = None
     start: datetime | None = None
     end: datetime | None = None
-    # Wann sich der Stand zuletzt geändert hat (App oder HA). Bei
-    # widersprüchlichen Meldungen gewinnt die neuere.
+    # When the state last changed (app or Home Assistant). If reports
+    # contradict each other, the most recent one wins.
     changed: datetime | None = None
 
     def effective(self, now: datetime) -> str:
-        """„running“ wird von selbst zu „finished“, sobald die Zeit um ist –
-        auch wenn das Handy gerade nichts meldet."""
+        """“running” turns into “finished” by itself once the time is up –
+        even if the phone isn't reporting anything right now."""
         if self.state == STATE_RUNNING and self.end is not None and now >= self.end:
             return STATE_FINISHED
         return self.state
@@ -117,7 +117,7 @@ def _parse(value: Any) -> datetime | None:
 
 
 class WashData:
-    """Laufzeitdaten eines Eintrags."""
+    """Runtime data of an entry."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.hass = hass
@@ -128,12 +128,12 @@ class WashData:
         self._timers: dict[str, CALLBACK_TYPE] = {}
         self._tick: CALLBACK_TYPE | None = None
         self.last_seen: datetime | None = None
-        # Die zwei Lieblingsprogramme je Maschine, wie die App sie meldet.
+        # The two favourite programs per machine, as reported by the app.
         self.programs: dict[str, list[dict[str, Any]]] = {m: [] for m in MACHINES}
-        # Auswahl im Programm-Feld je Maschine (Name).
+        # Selection in the program field per machine (name).
         self.selected: dict[str, str | None] = {m: None for m in MACHINES}
 
-    # ── Laden / Speichern ─────────────────────────────────────────
+    # ── Load / save ───────────────────────────────────────────────
 
     async def async_load(self) -> None:
         raw = await self._store.async_load() or {}
@@ -151,7 +151,7 @@ class WashData:
         for m in MACHINES:
             s = self.machines[m]
             if s.state == STATE_RUNNING and s.end is not None and s.end <= now:
-                # Während HA aus war fertig geworden – nachholen.
+                # Finished while Home Assistant was off – catch up.
                 s.state = STATE_FINISHED
                 self._fire(EVENT_FINISHED, m)
                 self._save()
@@ -212,15 +212,15 @@ class WashData:
         state = body.get("state")
         if machine not in MACHINES or state not in STATES:
             return web.json_response(
-                {"ok": False, "error": "machine/state ungültig"}, status=HTTPStatus.BAD_REQUEST
+                {"ok": False, "error": "invalid machine/state"}, status=HTTPStatus.BAD_REQUEST
             )
 
         new = MachineState.from_dict(body)
         old = self.machines[machine]
         if new.changed is None:
             new.changed = dt_util.utcnow()
-        # Ältere Meldung als der Stand in HA (z. B. Handy war offline, während
-        # in HA gestartet/abgeholt wurde) → ignorieren, App holt sich den neuen Stand.
+        # Report is older than the state in HA (e.g. the phone was offline while
+        # it was started/collected in HA) → ignore, the app fetches the new state.
         if old.changed is None or new.changed >= old.changed:
             self.async_apply(machine, new)
         return web.json_response({"ok": True, "machines": self._machines_json()})
@@ -238,7 +238,7 @@ class WashData:
                     {"name": str(p["name"]), "minutes": int(p["minutes"])} for p in progs if _valid_program(p)
                 ]
 
-    # ── Steuerung aus Home Assistant ─────────────────────────────
+    # ── Control from Home Assistant ──────────────────────────────
 
     def program_names(self, machine: str) -> list[str]:
         return [p["name"] for p in self.programs[machine]]
@@ -250,7 +250,7 @@ class WashData:
         async_dispatcher_send(self.hass, self.signal)
 
     def resolve_program(self, machine: str, program: str | int | None) -> dict[str, Any] | None:
-        """Programm über Namen oder Nummer (1/2) finden; ohne Angabe die Auswahl."""
+        """Find a program by name or number (1/2); the selected one if omitted."""
         progs = self.programs[machine]
         if program is None:
             program = self.selected[machine]
@@ -264,7 +264,7 @@ class WashData:
 
     @callback
     def async_start(self, machine: str, *, name: str, minutes: int) -> None:
-        """Timer aus HA starten – die App übernimmt ihn beim nächsten Abgleich."""
+        """Start a timer from HA – the app picks it up on the next sync."""
         now = dt_util.utcnow()
         self.async_apply(
             machine,
@@ -283,7 +283,7 @@ class WashData:
 
     @callback
     def async_apply(self, machine: str, new: MachineState) -> None:
-        """Neuen Stand übernehmen, Ereignisse feuern, Ablauf planen."""
+        """Apply a new state, fire events, schedule the end."""
         now = dt_util.utcnow()
         old = self.machines[machine]
         before = old.effective(now)
@@ -301,7 +301,7 @@ class WashData:
         self._save()
         async_dispatcher_send(self.hass, self.signal)
 
-    # ── Zeitsteuerung ─────────────────────────────────────────────
+    # ── Scheduling ────────────────────────────────────────────────
 
     @callback
     def _schedule(self, machine: str) -> None:
@@ -313,8 +313,8 @@ class WashData:
             @callback
             def _done(_now: datetime) -> None:
                 self._timers.pop(machine, None)
-                # Fest auf „fertig“ setzen – nicht auf die Uhrzeit verlassen,
-                # der Timer kann ein paar Millisekunden zu früh feuern.
+                # Set “finished” explicitly – don't rely on the clock, the timer
+                # can fire a few milliseconds early.
                 self.machines[machine].state = STATE_FINISHED
                 self._save()
                 self._fire(EVENT_FINISHED, machine)
@@ -327,6 +327,13 @@ class WashData:
         if any(s.state == STATE_RUNNING for s in self.machines.values()):
             async_dispatcher_send(self.hass, self.signal)
 
+    def _device_name(self, machine: str) -> str:
+        """“Washer” or “Dryer” in the language of Home Assistant (or as renamed)."""
+        device = dr.async_get(self.hass).async_get_device(
+            identifiers={(DOMAIN, f"{self.entry.entry_id}_{machine}")}
+        )
+        return (device and (device.name_by_user or device.name)) or machine
+
     @callback
     def _fire(self, event: str, machine: str) -> None:
         s = self.machines[machine]
@@ -335,7 +342,7 @@ class WashData:
             {
                 "entry_id": self.entry.entry_id,
                 "machine": machine,
-                "name": MACHINE_NAMES[machine],
+                "name": self._device_name(machine),
                 "program": s.program,
                 "end": s.end.isoformat() if s.end else None,
             },

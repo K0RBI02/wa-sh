@@ -2,7 +2,7 @@
 # Texts, icon and feature graphic come from fastlane/metadata/android in this repo.
 Categories:
   - Time
-License: MIT
+License: Apache-2.0
 AuthorName: Korbi
 SourceCode: https://github.com/K0RBI02/wa-sh
 IssueTracker: https://github.com/K0RBI02/wa-sh/issues

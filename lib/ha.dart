@@ -9,18 +9,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n.dart';
 import 'models.dart';
 
-/// Verbindung zur Home-Assistant-Integration „wa:sh“ (custom_components/wash).
+/// Connection to the Home Assistant integration “wa:sh” (custom_components/wash).
 ///
-/// Kopplung: In HA „Integration hinzufügen → wa:sh“ zeigt einen Code wie
-/// `K7Q-2M9`. Die App schickt ihn an `/api/wash/pair` und bekommt dafür die
-/// Webhook-Adresse – kein Token, kein Zwischenserver.
+/// Pairing: in HA, “Add integration → wa:sh” shows a code like
+/// `K7Q-2M9`. The app sends it to `/api/wash/pair` and gets the
+/// webhook address in return – no token, no relay server.
 ///
-/// Danach meldet die App jeden Wechsel (Start, „Schon fertig“, Abgeholt) an
-/// den Webhook. Das Ende rechnet die Integration selbst aus, HA weiß also
-/// auch ohne Handy, wann die Wäsche fertig ist.
+/// From then on the app reports every change (start, “already done”,
+/// collected) to the webhook. The integration works out the end itself, so
+/// HA knows when the laundry is done even without the phone.
 ///
-/// Ist HA nicht erreichbar, wird der letzte Stand gemerkt und später erneut
-/// gesendet. Mit Nabu Casa gibt es zusätzlich eine Cloud-Adresse als Ausweichweg.
+/// If HA is unreachable, the last state is remembered and sent again
+/// later. With Nabu Casa there is a cloud address as a fallback.
 class HomeAssistant extends ChangeNotifier {
   HomeAssistant._(this._prefs, this._secure) {
     _url = _prefs.getString(_kUrl) ?? '';
@@ -36,7 +36,7 @@ class HomeAssistant extends ChangeNotifier {
   static HomeAssistant? _instance;
   static HomeAssistant get instance => _instance!;
 
-  /// [secure] und [send] lassen sich in Tests ersetzen.
+  /// [secure] and [send] can be replaced in tests.
   static Future<HomeAssistant> load({
     FlutterSecureStorage secure = const FlutterSecureStorage(),
     Sender? send,
@@ -44,14 +44,14 @@ class HomeAssistant extends ChangeNotifier {
     final ha = HomeAssistant._(await SharedPreferences.getInstance(), secure);
     if (send != null) ha._sendJson = send;
     _instance = ha;
-    // Webhook-ID ist das Geheimnis → verschlüsselt (Android Keystore / iOS Keychain).
+    // The webhook ID is the secret → encrypted (Android Keystore / iOS Keychain).
     try {
       ha._webhook = await secure.read(key: _kWebhook) ?? '';
       ha._cloud = await secure.read(key: _kCloud) ?? '';
-      // Reste der alten Token-Anbindung (0.2) entfernen.
+      // Remove leftovers of the old token connection (0.2).
       await secure.delete(key: _kLegacyToken);
     } catch (e) {
-      debugPrint('Kopplung nicht lesbar: $e');
+      debugPrint('Pairing not readable: $e');
     }
     await ha._prefs.remove(_kLegacyToken);
     ha._retry = Timer.periodic(const Duration(minutes: 1), (_) => ha.sync());
@@ -68,23 +68,23 @@ class HomeAssistant extends ChangeNotifier {
   Timer? _retry;
   final Map<Machine, Map<String, Object?>> _pending = {};
 
-  /// Stand aus HA übernehmen (z. B. dort gestartet oder abgeholt) – setzt der Store.
+  /// Apply the state from HA (e.g. started or collected there) – set by the store.
   void Function(List<RemoteState> machines)? onRemote;
 
-  /// Die Lieblingsprogramme für die Auswahl in HA – liefert der Store.
+  /// The favourite programs for the select in HA – supplied by the store.
   Map<String, Object?> Function()? programsProvider;
 
-  /// Letztes Ergebnis für die Anzeige in den Einstellungen.
+  /// Last result, shown in the settings.
   String? lastError;
   DateTime? lastSuccess;
 
   String get url => _url;
 
-  /// Name des Eintrags in HA, z. B. „Waschküche“.
+  /// Name of the entry in HA, e.g. “Laundry room”.
   String get name => _name;
   bool get paired => _url.isNotEmpty && _webhook.isNotEmpty;
 
-  /// „homeassistant.local:8123/“ → „http://homeassistant.local:8123“.
+  /// “homeassistant.local:8123/” → “http://homeassistant.local:8123”.
   static String normalizeUrl(String url) {
     var u = url.trim();
     while (u.endsWith('/')) {
@@ -94,7 +94,7 @@ class HomeAssistant extends ChangeNotifier {
     return u;
   }
 
-  /// Mit dem Code aus HA koppeln. `null` = geklappt, sonst Fehlertext.
+  /// Pair with the code from HA. `null` = worked, otherwise the error text.
   Future<String?> pair({required String url, required String code}) async {
     final u = normalizeUrl(url);
     final c = code.trim();
@@ -106,7 +106,7 @@ class HomeAssistant extends ChangeNotifier {
         case 200:
           break;
         case 404:
-          // 404 kommt auch, wenn die Integration gar nicht installiert ist.
+          // 404 is also returned if the integration isn't installed at all.
           return res.body is Map ? t.haErrBadCode : t.haErrNoIntegration;
         case 429:
           return t.haErrTooMany;
@@ -130,7 +130,7 @@ class HomeAssistant extends ChangeNotifier {
     }
   }
 
-  /// Verbindung prüfen. `null` = erreichbar, sonst Fehlertext.
+  /// Check the connection. `null` = reachable, otherwise the error text.
   Future<String?> test() async {
     if (!paired) return t.haErrNotPaired;
     final (err, _) = await _post({'type': 'ping', if (programsProvider != null) 'programs': programsProvider!()});
@@ -141,7 +141,7 @@ class HomeAssistant extends ChangeNotifier {
     return err;
   }
 
-  /// Kopplung in der App aufheben (der Eintrag in HA bleibt, bis man ihn dort löscht).
+  /// Remove the pairing in the app (the entry in HA stays until deleted there).
   Future<void> unpair() async {
     _webhook = '';
     _cloud = '';
@@ -153,7 +153,7 @@ class HomeAssistant extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Neuen Stand einer Maschine melden (`run == null` → frei).
+  /// Report a machine's new state (`run == null` → free).
   Future<void> report(Machine m, Run? run, {DateTime? changed}) async {
     _pending[m] = payloadFor(m, run, changed: changed);
     await _flush();
@@ -161,14 +161,14 @@ class HomeAssistant extends ChangeNotifier {
 
   bool _syncing = false;
 
-  /// Abgleich mit HA: eigene Änderungen senden, dann den Stand aus HA holen
-  /// (dort gestartet oder abgeholt?) und die Programme für die Auswahl melden.
+  /// Sync with HA: send our own changes, then fetch the state from HA
+  /// (started or collected there?) and report the programs for the select.
   Future<void> sync() async {
     if (!paired || _syncing) return;
     _syncing = true;
     try {
       await _flush();
-      if (_pending.isNotEmpty) return; // nicht erreichbar
+      if (_pending.isNotEmpty) return; // unreachable
       final (err, _) = await _post({'type': 'sync', if (programsProvider != null) 'programs': programsProvider!()});
       lastError = err;
       if (err == null) lastSuccess = DateTime.now();
@@ -195,7 +195,7 @@ class HomeAssistant extends ChangeNotifier {
       final (err, _) = await _post(p);
       if (err != null) {
         lastError = err;
-        break; // nicht erreichbar – später nochmal
+        break; // unreachable – try again later
       }
       if (identical(_pending[m], p)) _pending.remove(m);
       lastSuccess = DateTime.now();
@@ -204,8 +204,8 @@ class HomeAssistant extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Erst lokal, dann (falls vorhanden) über Nabu Casa. Antwortet HA mit dem
-  /// aktuellen Stand, wird er übernommen.
+  /// Local first, then (if available) via Nabu Casa. If HA answers with its
+  /// current state, it is applied.
   Future<(String?, Object?)> _post(Map<String, Object?> body) async {
     final targets = ['$_url/api/webhook/$_webhook', if (_cloud.isNotEmpty) _cloud];
     String? err;
@@ -219,7 +219,7 @@ class HomeAssistant extends ChangeNotifier {
         err = res.status == 404 || res.status == 405
             ? t.haErrRemoved
             : t.haErrStatus(res.status);
-        if (res.status < 500) return (err, null); // kein Netzproblem – Ausweichweg hilft nicht
+        if (res.status < 500) return (err, null); // not a network problem – the fallback won't help
       } catch (e) {
         err = _describe(e);
       }
@@ -227,7 +227,7 @@ class HomeAssistant extends ChangeNotifier {
     return (err, null);
   }
 
-  /// Was an HA geht – öffentlich nur für Tests.
+  /// What goes to HA – public only for tests.
   @visibleForTesting
   Map<String, Object?> payloadFor(Machine m, Run? run, {DateTime? now, DateTime? changed}) {
     now ??= DateTime.now();
@@ -256,7 +256,7 @@ class HomeAssistant extends ChangeNotifier {
         }
       }
     } catch (e) {
-      debugPrint('Kopplung nicht speicherbar: $e');
+      debugPrint('Pairing could not be saved: $e');
     }
   }
 
@@ -266,7 +266,7 @@ class HomeAssistant extends ChangeNotifier {
       final req = await client.postUrl(Uri.parse(url)).timeout(const Duration(seconds: 10));
       req.headers.contentType = ContentType.json;
       req.add(utf8.encode(jsonEncode(body)));
-      // Großzügig: Beim Koppeln wartet HA, bis der Eintrag angelegt ist.
+      // Generous: while pairing, HA waits until the entry has been created.
       final res = await req.close().timeout(const Duration(seconds: 20));
       final text = await res.transform(utf8.decoder).join();
       Object? parsed;
@@ -295,7 +295,7 @@ class HomeAssistant extends ChangeNotifier {
   }
 }
 
-/// Antwort von HA: Status und (falls JSON) der Inhalt.
+/// Answer from HA: status and (if JSON) the body.
 class HaResponse {
   const HaResponse(this.status, this.body);
   final int status;
@@ -304,7 +304,7 @@ class HaResponse {
 
 typedef Sender = Future<HaResponse> Function(String url, Object body);
 
-/// Stand einer Maschine laut Home Assistant.
+/// State of a machine according to Home Assistant.
 class RemoteState {
   const RemoteState({
     required this.machine,
@@ -317,7 +317,7 @@ class RemoteState {
 
   final Machine machine;
 
-  /// `idle`, `running` oder `finished`.
+  /// `idle`, `running` or `finished`.
   final String state;
   final DateTime changed;
   final String? program;

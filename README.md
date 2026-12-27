@@ -8,28 +8,44 @@
 <h1 align="center">wa:sh</h1>
 
 <p align="center">
-  <strong>Never forget your laundry in the basement again.</strong><br>
-  A small laundry timer for washer and dryer – for Android, iOS and Home Assistant.
+  <strong>Never forget your laundry again.</strong><br>
+  A calm, free laundry timer for washer and dryer – for Android, iOS and Home Assistant.
 </p>
 
 <p align="center">
-  <a href="https://github.com/K0RBI02/wa-sh/actions/workflows/ci.yml"><img src="https://github.com/K0RBI02/wa-sh/actions/workflows/ci.yml/badge.svg" alt="App CI"></a>
-  <a href="https://github.com/K0RBI02/wa-sh/actions/workflows/integration.yml"><img src="https://github.com/K0RBI02/wa-sh/actions/workflows/integration.yml/badge.svg" alt="Home Assistant CI"></a>
-  <a href="https://github.com/K0RBI02/wa-sh/releases/latest"><img src="https://img.shields.io/github/v/release/K0RBI02/wa-sh?color=212529&label=release" alt="Latest release"></a>
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-custom-212529" alt="HACS: custom repository"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-212529" alt="License: MIT"></a>
+  <a href="https://github.com/K0RBI02/wa-sh/releases/latest"><strong>Download for Android</strong></a> ·
+  <a href="https://k0rbi02.github.io/wa-sh/"><strong>Website</strong></a> ·
+  <a href="#home-assistant"><strong>Home Assistant</strong></a>
 </p>
 
----
+<p align="center">
+  <a href="https://github.com/K0RBI02/wa-sh/releases/latest"><img src="https://img.shields.io/github/v/release/K0RBI02/wa-sh?color=212529&label=release" alt="Latest release"></a>
+  <a href="https://github.com/K0RBI02/wa-sh/actions/workflows/ci.yml"><img src="https://github.com/K0RBI02/wa-sh/actions/workflows/ci.yml/badge.svg" alt="App CI"></a>
+  <a href="https://github.com/K0RBI02/wa-sh/actions/workflows/integration.yml"><img src="https://github.com/K0RBI02/wa-sh/actions/workflows/integration.yml/badge.svg" alt="Home Assistant CI"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-custom-212529" alt="HACS: custom repository"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-212529" alt="License: Apache 2.0"></a>
+</p>
 
-In apartment buildings the washer and dryer usually live in the basement. You
-start a load, head back upstairs – and only remember it hours later. By then the
-machine is blocked, the laundry smells musty, and the neighbours are giving you
-looks.
+<p align="center">
+  <img src="docs/img/screens.png" width="860" alt="Four wa:sh screens: both machines running, picking a program, the countdown, and the reminder to collect the laundry">
+</p>
 
-**wa:sh** is the alarm clock for that: pick the machine, tap a program, done. The
-app lets you know before your laundry is done, when it's done – and nudges you
-again if it's still sitting down there.
+The washer is in the basement or in the shared laundry room. You start a load, head
+back upstairs – and only remember it hours later. By then the machine is blocked, the
+laundry smells musty, and the neighbors are giving you looks.
+
+**wa:sh** is the alarm clock for that. Pick the machine, tap a program, done. It lets
+you know shortly before your laundry is done, when it's done, and nudges you again if
+it's still sitting down there.
+
+## Why wa:sh
+
+- **Two taps and you're done.** Your two favorite programs per machine are right there. Or don't open the app at all: long-press the icon, tap the widget, or hold your phone to an [NFC sticker](https://k0rbi02.github.io/wa-sh/#nfc) on the machine.
+- **Works with any machine.** No smart washer, no plug, no hub. If it has a start button, wa:sh can time it.
+- **Washer and dryer at the same time.** Each has its own timer, and one hands over to the other.
+- **Always in view.** A Live Update in the status bar on Android 16, a Live Activity on the lock screen and in the Dynamic Island on iPhone, and a home screen widget on Android.
+- **Reminds without nagging.** Almost done, done, and one “not collected yet?”. On Android, each can be adjusted or switched off per machine.
+- **Private.** No account, no ads, no trackers, no server. Everything stays on your phone. → [Privacy](PRIVACY.md)
 
 ## How it works
 
@@ -40,60 +56,53 @@ again if it's still sitting down there.
     <td align="center" width="33%"><img src="docs/img/step3.svg" width="240" alt="Full laundry basket with a ringing bell"></td>
   </tr>
   <tr>
-    <td valign="top"><strong>1 · Start</strong><br>Pick washer or dryer, tap one of your two favourite programs – or set a custom time.</td>
-    <td valign="top"><strong>2 · Relax</strong><br>Countdown and progress bar keep running, on the lock screen too. The first reminder arrives 10 minutes before the end.</td>
-    <td valign="top"><strong>3 · Down to the basement</strong><br>Done! Mark it collected, “remind me in 5 minutes” – or move straight on to the dryer.</td>
+    <td valign="top"><strong>1 · Start</strong><br>Pick washer or dryer and tap a favorite program, or set a custom time.</td>
+    <td valign="top"><strong>2 · Stay calm</strong><br>The countdown keeps running, on the lock screen too. The first reminder comes 10 minutes before the end.</td>
+    <td valign="top"><strong>3 · Down to the basement</strong><br>Mark it collected, get reminded again in 5 minutes, or move straight on to the dryer.</td>
   </tr>
 </table>
 
-## What wa:sh does
+## Get it
 
-- **Washer and dryer at the same time** – both run independently, each with its own timer.
-- **Always in view** – on Android a persistent notification with the time left (a Live Update in the status bar from Android 16), on iPhone a Live Activity on the lock screen and in the Dynamic Island.
-- **Reminds without nagging** – “almost done”, “done” and, if needed, a “not collected yet?” with rotating one-liners. Every kind can be tuned per machine.
-- **Quick start** – long-press the app icon, tap a program, the timer is running.
-- **Home screen widget** (Android) – both machines at a glance with a live countdown; tap a free one to start.
-- **NFC sticker at the machine** – tap your phone on the sticker in the basement and the timer starts. Create one on the [website](https://k0rbi02.github.io/wa-sh/#nfc).
-- **Your own programs** – two favourites per machine, name and duration up to you.
-- **Home Assistant** – optional: washer and dryer show up as devices in your smart home, with status, time left and events for your own automations.
-- **Calm by design** – hand-drawn doodles, subtle animations, large type, light and dark. “Reduce motion” and large system fonts are respected.
-- **Private** – no account, no ads, no trackers. Everything stays on your phone (and, if you like, on your own Home Assistant). → [Privacy](PRIVACY.md)
+**Android** – download the APK from the [latest release](https://github.com/K0RBI02/wa-sh/releases/latest) and open it.
+To get updates automatically, add `https://github.com/K0RBI02/wa-sh` to [Obtainium](https://github.com/ImranR98/Obtainium).
 
-The app speaks **English and German** and follows your phone's language (or the language you pick for wa:sh in the system settings).
+**iPhone** – wa:sh runs on iOS, but it isn't in the App Store. You can
+[build it yourself](docs/DEVELOPMENT.md#build) with a Mac and Xcode.
+
+**Home Assistant** – see below.
 
 ## Home Assistant
 
-The integration ships right along. Once paired, **Washer** and **Dryer** appear
-as devices in Home Assistant – with status, “finishes at”, time left, progress
-and program. Home Assistant knows on its own when the laundry is done, even if
-the phone is switched off.
+Optional, and right in this repository: pair the app once, and **Washer** and **Dryer**
+show up as devices in Home Assistant – with status, end time, time left, progress and
+program. Start and collect from a dashboard, announce “laundry's done” on a speaker,
+flash the hallway light. Home Assistant knows when the laundry is done even if the phone is off.
 
-1. **Install:** HACS → ⋮ → *Custom repositories* → `https://github.com/K0RBI02/wa-sh` (type *Integration*) → download **wa:sh** → restart Home Assistant.
-2. **Pair:** *Settings → Devices & services → Add integration → wa:sh*. Home Assistant shows a code – enter it in the app under *My programs → Home Assistant*. Done.
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=K0RBI02&repository=wa-sh&category=integration)
 
-No token, no relay server. Example automations and all details:
-[docs/HOME-ASSISTANT.md](docs/HOME-ASSISTANT.md)
+1. **Install:** use the button above, or HACS → ⋮ → *Custom repositories* → `https://github.com/K0RBI02/wa-sh` (type *Integration*). Download **wa:sh** and restart Home Assistant.
+2. **Pair:** *Settings → Devices & services → Add integration → wa:sh*. Home Assistant shows a code. Enter it in the app under *My programs → Home Assistant*.
 
-## Install
+No token, no relay server. Automations and all details: [docs/HOME-ASSISTANT.md](docs/HOME-ASSISTANT.md)
 
-wa:sh is a native Flutter app for **Android** and **iOS**. Ready-made APKs will
-appear under [Releases](https://github.com/K0RBI02/wa-sh/releases); until then
-you can build it yourself:
+## Languages
 
-```bash
-git clone https://github.com/K0RBI02/wa-sh.git && cd wa-sh
-python3 tool/setup.py
-flutter run
-```
+English · Deutsch · Español · Français · Italiano · Nederlands · Polski · Português (Brasil)
 
-Everything else – iOS setup, tests, releases, code layout – is in
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+From version 0.7.0, the app, its notifications, the widget and the Home Assistant
+integration all speak these eight languages and follow your phone (before that: English
+and German). Does something sound odd, or is your language missing?
+[Help with a translation](CONTRIBUTING.md) – even a single word helps.
 
 ## Contributing
 
-Ideas, bugs, wishes: please open an [issue](https://github.com/K0RBI02/wa-sh/issues/new/choose) – see [CONTRIBUTING.md](CONTRIBUTING.md).
-What changed is in the [changelog](CHANGELOG.md).
+Found a bug or have an idea? Open an [issue](https://github.com/K0RBI02/wa-sh/issues/new/choose).
+Building it yourself is described in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), what
+changed is in the [changelog](CHANGELOG.md).
+
+If wa:sh saved your laundry, a ⭐ helps other people with a basement find it.
 
 ## License
 
-[APACHE](LICENSE) · Font: [Instrument Sans](assets/fonts/OFL.txt) (SIL Open Font License)
+[Apache 2.0](LICENSE) · Font: [Instrument Sans](assets/fonts/OFL.txt) (SIL Open Font License)

@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.7.0 – unreleased
+
+### App
+- **Eight languages**: Spanish, French, Italian, Dutch, Polish and Portuguese
+  (Brazil) join English and German – in the app, its notifications, the
+  “running” display, the widget and the per-app language setting.
+- If your phone's first language isn't available, wa:sh now takes the next one
+  from your list instead of jumping straight to English.
+- 12-hour clock (“done at 2:35 PM”) if that's what your phone is set to.
+- US English with American spelling and starter programs without °C.
+- Headlines and buttons adapt to longer words instead of being cut off.
+
+### Home Assistant
+- The integration speaks the same eight languages. Device names (“Washer”,
+  “Dryer”) and the suggested room name now follow the language of Home
+  Assistant – they used to be German for everyone. Entity IDs don't change.
+
+### Website
+- New look with screenshots, in eight languages. Fonts now come from the site
+  itself instead of Google.
+
+### Repository
+- New README, store texts and screenshots in every language, rendered from the
+  app code. Code comments in English.
+- License is Apache 2.0 everywhere (some places still said MIT).
+
 ## 0.6.0 – 2026-11-17
 
 ### App

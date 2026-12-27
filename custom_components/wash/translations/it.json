@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configura wa:sh – 1/3",
+        "description": "Collega l’app wa:sh a Home Assistant. Subito dopo riceverai un codice di associazione per l’app.",
+        "data": {
+          "name": "Nome"
+        },
+        "data_description": {
+          "name": "Usato come area e come titolo, ad es. “Lavanderia”."
+        }
+      },
+      "expired": {
+        "title": "Codice scaduto",
+        "description": "Nessun telefono associato entro 10 minuti. **Invia** crea un nuovo codice."
+      },
+      "pair": {
+        "title": "Configura wa:sh – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Inserisci questo codice nell’app wa:sh:\n\n# {code}\n\n**App:** Menu → I miei programmi → Home Assistant → inserisci l’indirizzo e il codice, tocca **Associa**.\n\nQuesta finestra attende e prosegue da sola appena il telefono è associato. Il codice vale {minutes} minuti."
+    },
+    "create_entry": {
+      "default": "## ✓ Associato – 3/3\n\nIl telefono ora invia lo stato a **{name}**. Lavatrice e asciugatrice compaiono come dispositivi separati.\n\nPer associare un altro telefono usa **Configura** sulla voce."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Codice scaduto",
+        "description": "Nessun telefono associato entro 10 minuti. **Invia** crea un nuovo codice."
+      },
+      "pair": {
+        "title": "Associa un altro telefono"
+      }
+    },
+    "progress": {
+      "pair": "Inserisci questo codice nell’app wa:sh:\n\n# {code}\n\n**App:** Menu → I miei programmi → Home Assistant → inserisci l’indirizzo e il codice, tocca **Associa**.\n\nQuesta finestra attende e prosegue da sola appena il telefono è associato. Il codice vale {minutes} minuti."
+    },
+    "abort": {
+      "paired": "## ✓ Associato\n\nIl telefono ora invia lo stato a **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Lavatrice"
+    },
+    "dry": {
+      "name": "Asciugatrice"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "In funzione"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stato",
+        "state": {
+          "idle": "Libera",
+          "running": "In funzione",
+          "finished": "Finita"
+        }
+      },
+      "finish": {
+        "name": "Finisce alle"
+      },
+      "remaining": {
+        "name": "Tempo rimanente"
+      },
+      "progress": {
+        "name": "Avanzamento"
+      },
+      "program": {
+        "name": "Programma"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Programma da avviare"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Avvia"
+      },
+      "collect": {
+        "name": "Ritirato"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Avvia",
+      "description": "Avvia il timer di una macchina; l’app lo riprende alla prossima apertura.",
+      "fields": {
+        "machine": {
+          "name": "Macchina",
+          "description": "Lavatrice o asciugatrice."
+        },
+        "program": {
+          "name": "Programma",
+          "description": "Nome o numero (1/2) di un programma dell’app. Vuoto: quello selezionato."
+        },
+        "minutes": {
+          "name": "Minuti",
+          "description": "Durata personalizzata al posto di un programma."
+        },
+        "config_entry_id": {
+          "name": "Voce",
+          "description": "Serve solo con più lavanderie."
+        }
+      }
+    },
+    "collect": {
+      "name": "Ritirato",
+      "description": "Bucato ritirato o timer annullato: la macchina è di nuovo libera.",
+      "fields": {
+        "machine": {
+          "name": "Macchina",
+          "description": "Lavatrice o asciugatrice."
+        },
+        "config_entry_id": {
+          "name": "Voce",
+          "description": "Serve solo con più lavanderie."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Lavatrice",
+        "dry": "Asciugatrice"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "wa:sh non è configurato."
+    },
+    "unknown_program": {
+      "message": "Programma non trovato. Apri prima l’app, così invia i suoi programmi."
+    }
+  }
+}

@@ -1,0 +1,18 @@
+La lavatrice è in cantina o nella lavanderia del condominio, e te ne dimentichi subito. wa:sh avvia il timer, ti avvisa in tempo e ti dice quando andare a ritirare il bucato.
+
+<b>Semplice così</b>
+1. Avvia: scegli la macchina e un programma preferito, o imposta un tempo a scelta
+2. Con calma: tempo rimanente e avanzamento sempre in vista, avviso 10 minuti prima della fine
+3. Ritira: una notifica appena ha finito e un sollecito se il bucato è ancora lì
+
+<b>E inoltre</b>
+• Lavatrice e asciugatrice funzionano in modo indipendente, anche insieme
+• Avviso fisso con conto alla rovescia e barra di avanzamento, Live Update su Android 16
+• Widget per la schermata Home con entrambe le macchine
+• Avvio con un adesivo NFC sulla macchina
+• Notifiche per macchina, ogni tipo regolabile
+• Avvio rapido dall’icona dell’app
+• Facoltativo: integrazione con Home Assistant
+• Niente pubblicità, niente account, niente tracker
+
+In italiano, inglese, tedesco, spagnolo, francese, olandese, polacco e portoghese.

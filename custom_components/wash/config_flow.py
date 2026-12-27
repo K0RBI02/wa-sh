@@ -1,4 +1,4 @@
-"""Einrichtung in drei Schritten: Name → Code (wartet aufs Handy) → fertig."""
+"""Setup in three steps: name → code (waits for the phone) → done."""
 
 from __future__ import annotations
 
@@ -17,14 +17,20 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_NAME
 from homeassistant.core import HomeAssistant, callback
 
-from .const import CONF_CLOUDHOOK_URL, CONF_WEBHOOK_ID, DOMAIN, PAIR_CODE_TTL
+from .const import (
+    CONF_CLOUDHOOK_URL,
+    CONF_WEBHOOK_ID,
+    DEFAULT_NAMES,
+    DOMAIN,
+    PAIR_CODE_TTL,
+)
 from .pairing import PendingPair, async_discard, async_new_code
 
 _MINUTES = str(int(PAIR_CODE_TTL.total_seconds() // 60))
 
 
 class _PairingMixin:
-    """Gemeinsamer Ablauf für Einrichten und „neues Handy koppeln“."""
+    """Shared flow for setup and “pair another phone”."""
 
     hass: HomeAssistant
     _pending: PendingPair | None = None
@@ -44,7 +50,7 @@ class _PairingMixin:
         return True
 
     async def async_step_pair(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Schritt 2: Code groß anzeigen und warten, bis die App ihn einlöst."""
+        """Step 2: show the code in large type and wait until the app redeems it."""
         if self._task is None:
             webhook_id, title, cloudhook = self._pair_ids()
             self._code, self._pending = async_new_code(self.hass, webhook_id, title, cloudhook)
@@ -63,13 +69,13 @@ class _PairingMixin:
         return self.async_show_progress_done(next_step_id="paired" if ok else "expired")  # type: ignore[attr-defined]
 
     async def async_step_expired(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Code abgelaufen → auf Wunsch neuen erzeugen."""
+        """Code expired → create a new one on request."""
         if user_input is not None:
             return await self.async_step_pair()
         return self.async_show_form(step_id="expired", data_schema=vol.Schema({}))  # type: ignore[attr-defined]
 
     def async_remove(self) -> None:
-        """Dialog geschlossen: Code ungültig machen."""
+        """Dialog closed: invalidate the code."""
         if self._task and not self._task.done():
             self._task.cancel()
         if self._pending:
@@ -77,7 +83,7 @@ class _PairingMixin:
 
 
 class WashConfigFlow(_PairingMixin, ConfigFlow, domain=DOMAIN):
-    """Ein Eintrag = ein Waschraum (Waschmaschine + Trockner)."""
+    """One entry = one laundry room (washer + dryer)."""
 
     VERSION = 1
 
@@ -89,30 +95,35 @@ class WashConfigFlow(_PairingMixin, ConfigFlow, domain=DOMAIN):
     def _pair_ids(self) -> tuple[str, str, str | None]:
         return self._webhook_id, self._title, self._cloudhook
 
+    @property
+    def _default_name(self) -> str:
+        """“Laundry room” in the language of Home Assistant."""
+        return DEFAULT_NAMES.get(self.hass.config.language.split("-")[0], DEFAULT_NAMES["en"])
+
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Schritt 1: Name."""
+        """Step 1: name."""
         if user_input is None:
             return self.async_show_form(
                 step_id="user",
-                data_schema=vol.Schema({vol.Required(CONF_NAME, default="Waschküche"): str}),
+                data_schema=vol.Schema({vol.Required(CONF_NAME, default=self._default_name): str}),
             )
 
-        self._title = user_input[CONF_NAME].strip() or "Waschküche"
+        self._title = user_input[CONF_NAME].strip() or self._default_name
         self._webhook_id = webhook.async_generate_id()
-        # Mit Nabu Casa: zusätzlich eine Cloud-Adresse, damit die App auch von
-        # unterwegs (z. B. aus dem Keller ohne WLAN) melden kann.
+        # With Nabu Casa: an additional cloud address, so the app can also report
+        # from elsewhere (e.g. from a basement without Wi-Fi).
         if "cloud" in self.hass.config.components:
-            from homeassistant.components import cloud  # noqa: PLC0415 – nur wenn Cloud aktiv
+            from homeassistant.components import cloud  # noqa: PLC0415 – only if cloud is active
 
             try:
                 if cloud.async_active_subscription(self.hass):
                     self._cloudhook = await cloud.async_create_cloudhook(self.hass, self._webhook_id)
-            except Exception:  # noqa: BLE001 – Cloud ist optional
+            except Exception:  # noqa: BLE001 – the cloud is optional
                 self._cloudhook = None
         return await self.async_step_pair()
 
     async def async_step_paired(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
-        """Schritt 3: gekoppelt – Eintrag anlegen."""
+        """Step 3: paired – create the entry."""
         return self.async_create_entry(
             title=self._title,
             data={CONF_WEBHOOK_ID: self._webhook_id, CONF_CLOUDHOOK_URL: self._cloudhook},
@@ -126,7 +137,7 @@ class WashConfigFlow(_PairingMixin, ConfigFlow, domain=DOMAIN):
 
 
 class WashOptionsFlow(_PairingMixin, OptionsFlow):
-    """„Konfigurieren“ → weiteres Handy koppeln."""
+    """“Configure” → pair another phone."""
 
     def _pair_ids(self) -> tuple[str, str, str | None]:
         e = self.config_entry

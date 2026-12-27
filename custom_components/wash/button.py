@@ -1,4 +1,4 @@
-"""Knöpfe je Maschine: Starten (mit dem gewählten Programm) und Abgeholt."""
+"""Buttons per machine: Start (with the selected program) and Collected."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ async def async_setup_entry(
 
 
 class WashStartButton(WashEntity, ButtonEntity):
-    """Startet den Timer mit dem Programm aus der Auswahl."""
+    """Starts the timer with the selected program."""
 
     def __init__(self, data, machine: str) -> None:
         super().__init__(data, machine, "start")
@@ -41,7 +41,7 @@ class WashStartButton(WashEntity, ButtonEntity):
 
 
 class WashCollectButton(WashEntity, ButtonEntity):
-    """Wäsche abgeholt (bzw. Timer abbrechen) – Maschine wieder frei."""
+    """Laundry collected (or timer cancelled) – the machine is free again."""
 
     def __init__(self, data, machine: str) -> None:
         super().__init__(data, machine, "collect")

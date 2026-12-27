@@ -1,0 +1,18 @@
+De wasmachine staat in de kelder of in het gedeelde washok, en daarna vergeet je hem. wa:sh zet de timer, waarschuwt je op tijd en zegt wanneer je je was kunt halen.
+
+<b>Zo eenvoudig is het</b>
+1. Starten – kies de machine en een favoriet programma, of stel een eigen tijd in
+2. Rustig blijven – resterende tijd en voortgang altijd in beeld, herinnering 10 minuten voor het einde
+3. Was ophalen – een melding zodra hij klaar is, en een duwtje als je was er nog ligt
+
+<b>En verder</b>
+• Wasmachine en droger lopen los van elkaar, ook tegelijk
+• Vaste melding met aftelklok en voortgangsbalk, Live Update op Android 16
+• Widget voor het startscherm met beide machines
+• Starten met een NFC-sticker op de machine
+• Meldingen per machine, elke soort apart instelbaar
+• Snel starten vanaf het app-pictogram
+• Optioneel: integratie met Home Assistant
+• Geen reclame, geen account, geen trackers
+
+In het Nederlands, Engels, Duits, Spaans, Frans, Italiaans, Pools en Portugees.

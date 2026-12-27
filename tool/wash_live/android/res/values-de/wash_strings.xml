@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “Running” notification -->
+    <string name="wash_live_washer">Waschmaschine</string>
+    <string name="wash_live_dryer">Trockner</string>
+    <string name="wash_live_running">Läuft gerade</string>
+    <string name="wash_live_running_desc">Dauerhafte Anzeige mit Restzeit und Fortschritt.</string>
+    <string name="wash_live_done_at">Fertig um %1$s · %2$s</string>
+    <string name="wash_live_minutes">%1$d Min</string>
+    <string name="wash_live_already_done">Schon fertig</string>
+    <string name="wash_live_overview">Zur Übersicht</string>
+
+    <!-- Home screen widget -->
+    <string name="wash_widget_description">Waschmaschine und Trockner auf einen Blick</string>
+    <string name="wash_widget_wash">Waschen</string>
+    <string name="wash_widget_dry">Trocknen</string>
+    <string name="wash_widget_done_at">fertig %1$s</string>
+    <string name="wash_widget_done">Fertig!</string>
+    <string name="wash_widget_collect">Ab in den Keller</string>
+    <string name="wash_widget_free">frei</string>
+    <string name="wash_widget_tap">Tippen: Programm 1 starten</string>
+</resources>

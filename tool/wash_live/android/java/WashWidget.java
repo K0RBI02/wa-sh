@@ -19,11 +19,11 @@ import org.json.JSONObject;
 import java.util.Date;
 
 /**
- * Widget für den Startbildschirm: Waschmaschine und Trockner nebeneinander,
- * je mit Restzeit (läuft von selbst runter), „fertig um“ und Fortschritt.
- * Tippen: freie Maschine → Programm 1 starten, sonst die App öffnen.
+ * Home screen widget: washer and dryer side by side, each with the time
+ * left (counts down by itself), “done at” and progress.
+ * Tap: free machine → start program 1, otherwise open the app.
  *
- * Den Stand meldet die App über {@link #save} (Plugin-Methode „widget“).
+ * The app reports the state via {@link #save} (plugin method “widget”).
  */
 public class WashWidget extends AppWidgetProvider {
 
@@ -38,14 +38,14 @@ public class WashWidget extends AppWidgetProvider {
     @Override
     public void onReceive(Context ctx, Intent intent) {
         super.onReceive(ctx, intent);
-        // Auch der eigene Wecker zum Ende eines Laufs landet hier.
+        // Our own alarm at the end of a run lands here too.
         if (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(intent.getAction())
                 && intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS) == null) {
             refresh(ctx);
         }
     }
 
-    /** Stand einer Maschine von der App: state = idle | running | finished. */
+    /** State of a machine from the app: state = idle | running | finished. */
     static void save(Context ctx, String machine, String state, String program, long start, long end) {
         try {
             JSONObject j = new JSONObject()
@@ -80,7 +80,7 @@ public class WashWidget extends AppWidgetProvider {
             int bar = wash ? R.id.wash_progress : R.id.dry_progress;
             int cell = wash ? R.id.wash_cell : R.id.dry_cell;
 
-            views.setTextViewText(title, wash ? LiveRunService.tr("Waschen", "Wash") : LiveRunService.tr("Trocknen", "Dry"));
+            views.setTextViewText(title, ctx.getString(wash ? R.string.wash_widget_wash : R.string.wash_widget_dry));
 
             String state = "idle", program = "";
             long start = 0, end = 0;
@@ -102,7 +102,7 @@ public class WashWidget extends AppWidgetProvider {
             if (running) {
                 views.setViewVisibility(timer, View.VISIBLE);
                 views.setViewVisibility(status, View.GONE);
-                // Chronometer zählt selbst runter, ohne dass das Widget aktualisiert werden muss.
+                // The Chronometer counts down by itself, no widget update needed.
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
                     views.setChronometer(timer, SystemClock.elapsedRealtime() + (end - now), null, true);
                     views.setChronometerCountDown(timer, true);
@@ -110,7 +110,9 @@ public class WashWidget extends AppWidgetProvider {
                     views.setChronometer(timer, SystemClock.elapsedRealtime() - (now - start), null, true);
                 }
                 String clock = DateFormat.getTimeFormat(ctx).format(new Date(end));
-                views.setTextViewText(sub, LiveRunService.tr("fertig ", "done ") + clock + (program.isEmpty() ? "" : " · " + program));
+                views.setTextViewText(sub, program.isEmpty()
+                        ? ctx.getString(R.string.wash_widget_done_at, clock)
+                        : ctx.getString(R.string.wash_widget_done_at, clock) + " · " + program);
                 views.setViewVisibility(bar, View.VISIBLE);
                 long total = Math.max(1, end - start);
                 views.setProgressBar(bar, 100, (int) Math.max(0, Math.min(100, (now - start) * 100 / total)), false);
@@ -122,12 +124,12 @@ public class WashWidget extends AppWidgetProvider {
                 views.setViewVisibility(bar, View.GONE);
                 views.setChronometer(timer, SystemClock.elapsedRealtime(), null, false);
                 if (done) {
-                    views.setTextViewText(status, LiveRunService.tr("Fertig!", "Done!"));
-                    views.setTextViewText(sub, LiveRunService.tr("Ab in den Keller", "Down to the basement"));
+                    views.setTextViewText(status, ctx.getString(R.string.wash_widget_done));
+                    views.setTextViewText(sub, ctx.getString(R.string.wash_widget_collect));
                     views.setOnClickPendingIntent(cell, open(ctx, m, wash ? 12 : 22));
                 } else {
-                    views.setTextViewText(status, LiveRunService.tr("frei", "free"));
-                    views.setTextViewText(sub, LiveRunService.tr("Tippen: Programm 1 starten", "Tap: start program 1"));
+                    views.setTextViewText(status, ctx.getString(R.string.wash_widget_free));
+                    views.setTextViewText(sub, ctx.getString(R.string.wash_widget_tap));
                     views.setOnClickPendingIntent(cell, startLink(ctx, m, wash ? 13 : 23));
                 }
             }
@@ -137,7 +139,7 @@ public class WashWidget extends AppWidgetProvider {
         scheduleAt(ctx, nextEnd);
     }
 
-    /** App öffnen, direkt bei dieser Maschine (wie die „läuft“-Anzeige). */
+    /** Open the app, straight at this machine (like the “running” display). */
     private static PendingIntent open(Context ctx, String machine, int code) {
         Intent intent = ctx.getPackageManager().getLaunchIntentForPackage(ctx.getPackageName());
         if (intent == null) intent = new Intent();
@@ -156,7 +158,7 @@ public class WashWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** Zum Ende des nächsten Laufs neu zeichnen („Fertig!“). Ungenau reicht. */
+    /** Redraw at the end of the next run (“Done!”). Inexact is fine. */
     private static void scheduleAt(Context ctx, long when) {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         Intent i = new Intent(ctx, WashWidget.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);

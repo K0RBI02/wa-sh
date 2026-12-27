@@ -1,4 +1,4 @@
-"""Programmauswahl je Maschine – die zwei Lieblingsprogramme aus der App."""
+"""Program selection per machine – the two favourites from the app."""
 
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ async def async_setup_entry(
 
 
 class WashProgramSelect(WashEntity, SelectEntity):
-    """Welches Programm „Starten“ nimmt."""
+    """Which program “Start” uses."""
 
     def __init__(self, data, machine: str) -> None:
         super().__init__(data, machine, "program_select")
 
     @property
     def available(self) -> bool:
-        # Erst wenn die App ihre Programme gemeldet hat.
+        # Only once the app has reported its programs.
         return bool(self.data.program_names(self.machine))
 
     @property

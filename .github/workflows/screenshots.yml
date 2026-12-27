@@ -1,0 +1,47 @@
+name: Screenshots
+
+# Renders the screenshots for README, website and stores from the app code –
+# in every language – and commits them to the branch it runs on.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: ["tool/screenshots/**", "lib/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Set up project (plugin, platforms, icons)
+        run: python3 tool/setup.py
+
+      # The app shows real clock times. A made-up time zone turns “now” into
+      # a quarter past ten in the morning.
+      - name: Render
+        run: |
+          minutes=$(( 10#$(date -u +%H) * 60 + 10#$(date -u +%M) - 615 ))
+          sign=$([ "$minutes" -lt 0 ] && echo "-" || echo "+")
+          minutes=${minutes#-}
+          export TZ="SHOT${sign}$(( minutes / 60 )):$(printf '%02d' $(( minutes % 60 )))"
+          date
+          flutter test tool/screenshots/screenshots_test.dart
+
+      - name: Commit
+        run: |
+          git add fastlane
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update screenshots"
+          git pull --rebase
+          git push

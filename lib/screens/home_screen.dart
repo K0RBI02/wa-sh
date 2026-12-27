@@ -57,7 +57,7 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 36),
-              Text(headline, style: display(56, c.ink)),
+              Headline(headline, size: 56),
               const SizedBox(height: 14),
               Text(sub, style: font(size: 17, height: 1.35, color: c.sub)),
               const SizedBox(height: 32),
@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// Eine Maschine = eine Kachel. Frei → starten, läuft → Restzeit, fertig → abholen.
+/// One machine = one tile. Free → start, running → time left, done → collect.
 class _MachineTile extends StatelessWidget {
   const _MachineTile({required this.machine, required this.run, required this.now});
 
@@ -148,7 +148,11 @@ class _Idle extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(machine.verb, style: font(size: 26, weight: FontWeight.w600, height: 1, spacing: -0.8, color: c.ink)),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(machine.verb, style: font(size: 26, weight: FontWeight.w600, height: 1, spacing: -0.8, color: c.ink)),
+        ),
         const SizedBox(height: 3),
         Text(t.idle, style: font(size: 13, color: c.sub)),
         Expanded(
@@ -240,14 +244,19 @@ class _Busy extends StatelessWidget {
         const SizedBox(height: 10),
         Row(children: [
           Expanded(
-            child: Text.rich(
-              TextSpan(children: [
-                TextSpan(text: done ? t.since : t.doneAtLabel, style: font(size: 13, color: c.sub)),
-                TextSpan(text: formatClock(run.end), style: font(size: 13, weight: FontWeight.w600, color: c.ink)),
-              ]),
-              maxLines: 1,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text.rich(
+                TextSpan(children: [
+                  TextSpan(text: done ? t.since : t.doneAtLabel, style: font(size: 13, color: c.sub)),
+                  TextSpan(text: formatClock(run.end), style: font(size: 13, weight: FontWeight.w600, color: c.ink)),
+                ]),
+                maxLines: 1,
+              ),
             ),
           ),
+          const SizedBox(width: 4),
           Container(
             width: 36,
             height: 36,
@@ -302,7 +311,12 @@ class _ChipState extends State<_Chip> with SingleTickerProviderStateMixin {
           child: Container(width: 7, height: 7, decoration: BoxDecoration(color: c.ink, shape: BoxShape.circle)),
         ),
         const SizedBox(width: 6),
-        Text(widget.text, style: font(size: 12, weight: FontWeight.w600, color: c.ink)),
+        Flexible(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(widget.text, style: font(size: 12, weight: FontWeight.w600, color: c.ink)),
+          ),
+        ),
       ]),
     );
   }

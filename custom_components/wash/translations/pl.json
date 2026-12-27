@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfiguracja wa:sh – 1/3",
+        "description": "Łączy aplikację wa:sh z Home Assistant. W następnym kroku otrzymasz kod parowania do aplikacji.",
+        "data": {
+          "name": "Nazwa"
+        },
+        "data_description": {
+          "name": "Używana jako obszar i tytuł, np. „Pralnia”."
+        }
+      },
+      "expired": {
+        "title": "Kod wygasł",
+        "description": "W ciągu 10 minut nie sparowano żadnego telefonu. **Zatwierdź** tworzy nowy kod."
+      },
+      "pair": {
+        "title": "Konfiguracja wa:sh – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Wpisz ten kod w aplikacji wa:sh:\n\n# {code}\n\n**Aplikacja:** Menu → Moje programy → Home Assistant → wpisz adres i kod, dotknij **Sparuj**.\n\nTo okno czeka i przejdzie dalej samo, gdy telefon zostanie sparowany. Kod jest ważny przez {minutes} minut."
+    },
+    "create_entry": {
+      "default": "## ✓ Sparowano – 3/3\n\nTelefon przesyła teraz stan do **{name}**. Pralka i suszarka pojawiają się jako osobne urządzenia.\n\nKolejny telefon sparujesz przez **Konfiguruj** przy wpisie."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Kod wygasł",
+        "description": "W ciągu 10 minut nie sparowano żadnego telefonu. **Zatwierdź** tworzy nowy kod."
+      },
+      "pair": {
+        "title": "Sparuj kolejny telefon"
+      }
+    },
+    "progress": {
+      "pair": "Wpisz ten kod w aplikacji wa:sh:\n\n# {code}\n\n**Aplikacja:** Menu → Moje programy → Home Assistant → wpisz adres i kod, dotknij **Sparuj**.\n\nTo okno czeka i przejdzie dalej samo, gdy telefon zostanie sparowany. Kod jest ważny przez {minutes} minut."
+    },
+    "abort": {
+      "paired": "## ✓ Sparowano\n\nTelefon przesyła teraz stan do **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Pralka"
+    },
+    "dry": {
+      "name": "Suszarka"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Pracuje"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Stan",
+        "state": {
+          "idle": "Wolna",
+          "running": "Pracuje",
+          "finished": "Gotowe"
+        }
+      },
+      "finish": {
+        "name": "Koniec o"
+      },
+      "remaining": {
+        "name": "Pozostały czas"
+      },
+      "progress": {
+        "name": "Postęp"
+      },
+      "program": {
+        "name": "Program"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Program do uruchomienia"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Uruchom"
+      },
+      "collect": {
+        "name": "Odebrane"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Uruchom",
+      "description": "Uruchamia minutnik urządzenia; aplikacja przejmie go przy następnym otwarciu.",
+      "fields": {
+        "machine": {
+          "name": "Urządzenie",
+          "description": "Pralka lub suszarka."
+        },
+        "program": {
+          "name": "Program",
+          "description": "Nazwa lub numer (1/2) programu z aplikacji. Puste: wybrany program."
+        },
+        "minutes": {
+          "name": "Minuty",
+          "description": "Własny czas zamiast programu."
+        },
+        "config_entry_id": {
+          "name": "Wpis",
+          "description": "Potrzebne tylko przy kilku pralniach."
+        }
+      }
+    },
+    "collect": {
+      "name": "Odebrane",
+      "description": "Pranie odebrane lub minutnik anulowany: urządzenie jest znowu wolne.",
+      "fields": {
+        "machine": {
+          "name": "Urządzenie",
+          "description": "Pralka lub suszarka."
+        },
+        "config_entry_id": {
+          "name": "Wpis",
+          "description": "Potrzebne tylko przy kilku pralniach."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Pralka",
+        "dry": "Suszarka"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "wa:sh nie jest skonfigurowane."
+    },
+    "unknown_program": {
+      "message": "Nie znaleziono programu. Najpierw otwórz aplikację, aby przesłała swoje programy."
+    }
+  }
+}

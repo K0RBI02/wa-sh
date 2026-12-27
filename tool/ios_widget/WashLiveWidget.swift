@@ -1,17 +1,33 @@
-// Widget-Erweiterung für wa:sh: zeichnet die Live Activity auf dem
-// Sperrbildschirm und in der Dynamic Island. Countdown und Balken zählt iOS
-// selbst weiter – die App muss dafür nicht laufen.
+// Widget extension for wa:sh: draws the Live Activity on the lock screen
+// and in the Dynamic Island. iOS keeps counting the countdown and the bar
+// on its own – the app doesn't have to run for that.
 //
-// Einrichtung: siehe README → „iOS: Live Activity einrichten“.
+// Setup: see docs/DEVELOPMENT.md → “iOS: set up the Live Activity”.
 
 import ActivityKit
 import SwiftUI
 import WidgetKit
 
-/// Deutsch, wenn die bevorzugte Sprache Deutsch ist – sonst Englisch.
-func tr(_ de: String, _ en: String) -> String {
-    (Locale.preferredLanguages.first ?? "en").hasPrefix("de") ? de : en
+private struct Texts {
+    let doneAt, alreadyDone, overview: String
 }
+
+/// Same wording as in lib/l10n/.
+private let languages: [String: Texts] = [
+    "en": Texts(doneAt: "Done at", alreadyDone: "Already done", overview: "Overview"),
+    "de": Texts(doneAt: "Fertig um", alreadyDone: "Schon fertig", overview: "Zur Übersicht"),
+    "es": Texts(doneAt: "Termina a las", alreadyDone: "Ya terminó", overview: "Resumen"),
+    "fr": Texts(doneAt: "Fini à", alreadyDone: "Déjà fini", overview: "Accueil"),
+    "it": Texts(doneAt: "Finisce alle", alreadyDone: "Già finito", overview: "Panoramica"),
+    "nl": Texts(doneAt: "Klaar om", alreadyDone: "Al klaar", overview: "Overzicht"),
+    "pl": Texts(doneAt: "Koniec o", alreadyDone: "Już gotowe", overview: "Przegląd"),
+    "pt": Texts(doneAt: "Termina às", alreadyDone: "Já terminou", overview: "Visão geral"),
+]
+
+/// The first preferred language that wa:sh speaks, otherwise English.
+private let texts: Texts = Locale.preferredLanguages.lazy
+    .compactMap { languages[String($0.prefix(2))] }
+    .first ?? languages["en"]!
 
 @main
 struct WashLiveBundle: WidgetBundle {
@@ -101,7 +117,7 @@ private struct LockScreenView: View {
                 EmptyView()
             }
             .tint(ink)
-            Text("\(tr("Fertig um", "Done at")) \(context.state.end, style: .time) · \(context.state.program)")
+            Text("\(texts.doneAt) \(context.state.end, style: .time) · \(context.state.program)")
                 .font(.subheadline)
                 .foregroundStyle(ink.opacity(0.75))
             ActionRow(machine: m, light: false)
@@ -117,8 +133,8 @@ private struct ActionRow: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            Link(destination: link(machine, "finish")) { pill(tr("Schon fertig", "Already done")) }
-            Link(destination: link(machine, "overview")) { pill(tr("Zur Übersicht", "Overview")) }
+            Link(destination: link(machine, "finish")) { pill(texts.alreadyDone) }
+            Link(destination: link(machine, "overview")) { pill(texts.overview) }
         }
     }
 

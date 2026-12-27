@@ -20,12 +20,13 @@ final messengerKey = GlobalKey<ScaffoldMessengerState>();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   t = S.fromSystem();
+  use24HourClock = PlatformDispatcher.instance.alwaysUse24HourFormat;
   C.dark = PlatformDispatcher.instance.platformBrightness == Brightness.dark;
   await Notifier.instance.init();
   await HomeAssistant.load();
   final store = await WashStore.load();
 
-  // Tipp auf eine Erinnerung, die „läuft“-Anzeige oder einen ihrer Buttons.
+  // Tap on a reminder, the “running” display or one of its buttons.
   Future<void> open(Machine m, String? action) async {
     final nav = navigatorKey.currentState;
     if (nav == null) return;
@@ -54,8 +55,8 @@ Future<void> main() async {
   });
 }
 
-/// Schnellstart über das App-Icon (lange drücken) und über Links bzw.
-/// NFC-Sticker: startet den Timer sofort.
+/// Quick start from the app icon (long-press) and from links or
+/// NFC stickers: starts the timer right away.
 class _Shortcuts {
   _Shortcuts(this.store);
 
@@ -69,7 +70,7 @@ class _Shortcuts {
     store.addListener(sync);
   }
 
-  /// Kurzbefehle neu setzen (Programme oder Sprache geändert).
+  /// Update the shortcuts (programs or language changed).
   void sync() {
     final items = <ShortcutItem>[
       for (final m in Machine.values)
@@ -95,8 +96,8 @@ class _Shortcuts {
     await start(m, program: i);
   }
 
-  /// Link bzw. NFC-Sticker: `wash://start?machine=wash&program=1` (1 oder 2)
-  /// oder `&minutes=90` (optional `&name=…`).
+  /// Link or NFC sticker: `wash://start?machine=wash&program=1` (1 or 2)
+  /// or `&minutes=90` (optionally `&name=…`).
   void startFromLink(String machine, {int? program, int? minutes, String? name}) {
     final m = Machine.values.where((x) => x.name == machine).firstOrNull;
     if (m == null) return;
@@ -107,12 +108,12 @@ class _Shortcuts {
     }
   }
 
-  /// Startet sofort – außer die Maschine läuft schon, dann nur anzeigen.
+  /// Starts right away – unless the machine is already running, then just show it.
   Future<void> start(Machine m, {int program = 0, int? minutes, String? name}) async {
     final nav = navigatorKey.currentState;
     final running = store.run(m);
     if (running != null && !running.isDone(DateTime.now())) {
-      // Läuft schon – nichts überschreiben, nur anzeigen.
+      // Already running – don't overwrite anything, just show it.
       nav?.popUntil((r) => r.isFirst);
       nav?.push(MaterialPageRoute(builder: (_) => MachineFlow(machine: m)));
       return;
@@ -134,15 +135,15 @@ class _Shortcuts {
 class WashApp extends StatefulWidget {
   const WashApp({super.key, this.onLocaleChanged});
 
-  /// Für alles außerhalb der Widgets, das die Sprache kennt (Schnellstart).
+  /// For everything outside the widgets that knows the language (quick start).
   final VoidCallback? onLocaleChanged;
 
   @override
   State<WashApp> createState() => _WashAppState();
 }
 
-/// Folgt der Sprache des Systems (bzw. der für die App gewählten Sprache) –
-/// auch wenn sie sich ändert, während die App läuft.
+/// Follows the system language (or the language picked for the app) –
+/// even if it changes while the app is running.
 class _WashAppState extends State<WashApp> with WidgetsBindingObserver {
   @override
   void initState() {
@@ -158,7 +159,7 @@ class _WashAppState extends State<WashApp> with WidgetsBindingObserver {
 
   @override
   void didChangeLocales(List<Locale>? locales) {
-    final next = S.forLocale(locales?.firstOrNull);
+    final next = S.forLocales(locales);
     if (identical(next, t)) return;
     t = next;
     _rebuildAll();
@@ -168,7 +169,7 @@ class _WashAppState extends State<WashApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    // Zurück in der App: in Home Assistant gestartet oder abgeholt?
+    // Back in the app: started or collected in Home Assistant?
     if (state == AppLifecycleState.resumed) HomeAssistant.instance.sync();
   }
 
@@ -180,9 +181,9 @@ class _WashAppState extends State<WashApp> with WidgetsBindingObserver {
     _rebuildAll();
   }
 
-  /// Texte und Farben werden beim Bauen gelesen – nach einem Wechsel von
-  /// Sprache oder Hell/Dunkel also den ganzen Baum neu bauen (auch
-  /// const-Widgets), ohne den Navigationsstand zu verlieren.
+  /// Texts and colours are read while building – so after switching the
+  /// language or light/dark, rebuild the whole tree (const widgets too)
+  /// without losing the navigation state.
   void _rebuildAll() {
     setState(() {});
     void mark(Element e) {
@@ -206,10 +207,11 @@ class _WashAppState extends State<WashApp> with WidgetsBindingObserver {
         locale: Locale(t.code),
         supportedLocales: S.supportedLocales,
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        // Große Schrift wird unterstützt, aber begrenzt – die großen
-        // Überschriften und Kacheln bleiben so lesbar statt überzulaufen.
+        // Large type is supported but capped – so the big headlines and
+        // tiles stay readable instead of overflowing.
         builder: (context, child) {
           final mq = MediaQuery.of(context);
+          use24HourClock = mq.alwaysUse24HourFormat;
           return MediaQuery(
             data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 1, maxScaleFactor: 1.3)),
             child: child!,

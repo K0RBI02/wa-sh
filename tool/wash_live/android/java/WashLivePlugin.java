@@ -16,7 +16,7 @@ import io.flutter.plugin.common.MethodCall;
 import io.flutter.plugin.common.MethodChannel;
 import io.flutter.plugin.common.PluginRegistry;
 
-/** Brücke zwischen Flutter und der nativen „läuft“-Anzeige (Android). */
+/** Bridge between Flutter and the native “running” display (Android). */
 public class WashLivePlugin implements FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware,
         PluginRegistry.NewIntentListener {
 
@@ -74,7 +74,7 @@ public class WashLivePlugin implements FlutterPlugin, MethodChannel.MethodCallHa
                 break;
             }
             case "openNotificationSettings": {
-                // Direkt in die Benachrichtigungs-Einstellungen der App (Kategorien je Maschine).
+                // Straight to the app's notification settings (categories per machine).
                 Intent i = new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.getPackageName())
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -87,7 +87,7 @@ public class WashLivePlugin implements FlutterPlugin, MethodChannel.MethodCallHa
         }
     }
 
-    // ── Tipps auf die Meldung bzw. ihre Buttons ────────────────────────
+    // ── Taps on the notification or its buttons ────────────────────────
 
     @Override
     public void onAttachedToActivity(@NonNull ActivityPluginBinding binding) {
@@ -136,8 +136,8 @@ public class WashLivePlugin implements FlutterPlugin, MethodChannel.MethodCallHa
     }
 
     /**
-     * wash://start?machine=wash&program=1 (bzw. &minutes=90) – aus einem Link
-     * oder von einem NFC-Sticker an der Maschine.
+     * wash://start?machine=wash&program=1 (or &minutes=90) – from a link
+     * or from an NFC sticker at the machine.
      */
     private static Map<String, String> fromLink(Intent i) {
         Uri uri = i.getData();
@@ -152,7 +152,7 @@ public class WashLivePlugin implements FlutterPlugin, MethodChannel.MethodCallHa
             String v = uri.getQueryParameter(key);
             if (v != null) m.put(key, v);
         }
-        i.setData(null); // nicht nochmal auslösen (z. B. nach Drehen)
+        i.setData(null); // don't trigger again (e.g. after rotating)
         return m;
     }
 }

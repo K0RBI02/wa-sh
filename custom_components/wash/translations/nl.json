@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "wa:sh instellen – 1/3",
+        "description": "Verbindt de wa:sh-app met Home Assistant. Hierna krijg je een koppelcode voor de app.",
+        "data": {
+          "name": "Naam"
+        },
+        "data_description": {
+          "name": "Wordt gebruikt als ruimte en titel, bijv. ‘Washok’."
+        }
+      },
+      "expired": {
+        "title": "Code verlopen",
+        "description": "Er is binnen 10 minuten geen telefoon gekoppeld. **Verzenden** maakt een nieuwe code."
+      },
+      "pair": {
+        "title": "wa:sh instellen – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Voer deze code in de wa:sh-app in:\n\n# {code}\n\n**App:** Menu → Mijn programma’s → Home Assistant → vul het adres en de code in, tik op **Koppelen**.\n\nDit venster wacht en gaat vanzelf verder zodra de telefoon gekoppeld is. De code is {minutes} minuten geldig."
+    },
+    "create_entry": {
+      "default": "## ✓ Gekoppeld – 3/3\n\nDe telefoon meldt nu aan **{name}**. Wasmachine en droger verschijnen als eigen apparaten.\n\nEen andere telefoon koppel je via **Configureren** bij de vermelding."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Code verlopen",
+        "description": "Er is binnen 10 minuten geen telefoon gekoppeld. **Verzenden** maakt een nieuwe code."
+      },
+      "pair": {
+        "title": "Andere telefoon koppelen"
+      }
+    },
+    "progress": {
+      "pair": "Voer deze code in de wa:sh-app in:\n\n# {code}\n\n**App:** Menu → Mijn programma’s → Home Assistant → vul het adres en de code in, tik op **Koppelen**.\n\nDit venster wacht en gaat vanzelf verder zodra de telefoon gekoppeld is. De code is {minutes} minuten geldig."
+    },
+    "abort": {
+      "paired": "## ✓ Gekoppeld\n\nDe telefoon meldt nu aan **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Wasmachine"
+    },
+    "dry": {
+      "name": "Droger"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Bezig"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Vrij",
+          "running": "Bezig",
+          "finished": "Klaar"
+        }
+      },
+      "finish": {
+        "name": "Klaar om"
+      },
+      "remaining": {
+        "name": "Resterende tijd"
+      },
+      "progress": {
+        "name": "Voortgang"
+      },
+      "program": {
+        "name": "Programma"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Te starten programma"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Starten"
+      },
+      "collect": {
+        "name": "Opgehaald"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Starten",
+      "description": "Start de timer van een machine; de app neemt die over zodra je hem weer opent.",
+      "fields": {
+        "machine": {
+          "name": "Machine",
+          "description": "Wasmachine of droger."
+        },
+        "program": {
+          "name": "Programma",
+          "description": "Naam of nummer (1/2) van een programma uit de app. Leeg: het gekozen programma."
+        },
+        "minutes": {
+          "name": "Minuten",
+          "description": "Eigen duur in plaats van een programma."
+        },
+        "config_entry_id": {
+          "name": "Vermelding",
+          "description": "Alleen nodig bij meerdere washokken."
+        }
+      }
+    },
+    "collect": {
+      "name": "Opgehaald",
+      "description": "Was opgehaald of timer geannuleerd: de machine is weer vrij.",
+      "fields": {
+        "machine": {
+          "name": "Machine",
+          "description": "Wasmachine of droger."
+        },
+        "config_entry_id": {
+          "name": "Vermelding",
+          "description": "Alleen nodig bij meerdere washokken."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Wasmachine",
+        "dry": "Droger"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "wa:sh is niet ingesteld."
+    },
+    "unknown_program": {
+      "message": "Programma niet gevonden. Open eerst de app, zodat die zijn programma’s doorgeeft."
+    }
+  }
+}

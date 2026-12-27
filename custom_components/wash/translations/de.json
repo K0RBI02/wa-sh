@@ -43,6 +43,14 @@
       "paired": "## ✓ Gekoppelt\n\nDas Handy meldet ab jetzt an **{name}**."
     }
   },
+  "device": {
+    "wash": {
+      "name": "Waschmaschine"
+    },
+    "dry": {
+      "name": "Trockner"
+    }
+  },
   "entity": {
     "binary_sensor": {
       "running": {

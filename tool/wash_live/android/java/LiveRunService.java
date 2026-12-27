@@ -21,20 +21,19 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * Hält die „läuft“-Benachrichtigungen von Waschmaschine und Trockner aktuell –
- * unabhängig von Flutter, also auch wenn die App geschlossen oder weggewischt ist.
- * Den Countdown zählt Android selbst, den Balken zieht dieser Dienst alle 15 s nach.
- * Auf Android 16 wird die Meldung als Live Update (Chip in der Statusleiste) angefragt.
+ * Keeps the “running” notifications of washer and dryer up to date –
+ * independently of Flutter, so also when the app is closed or swiped away.
+ * Android counts the countdown itself; this service moves the bar every 15 s.
+ * On Android 16 the notification requests to be a Live Update (status bar chip).
  */
 public class LiveRunService extends Service {
 
     static final String EXTRA_MACHINE = "wash_machine";
     static final String EXTRA_ACTION = "wash_action";
 
-    /** Ein Kanal pro Maschine („wash_running“ / „dry_running“), gruppiert nach Maschine. */
+    /** One channel per machine (“wash_running” / “dry_running”), grouped by machine. */
     static String channelFor(String machine) {
         return ("dry".equals(machine) ? "dry" : "wash") + "_running";
     }
@@ -55,15 +54,6 @@ public class LiveRunService extends Service {
             this.start = start;
             this.end = end;
         }
-    }
-
-    /** Deutsch, wenn System bzw. App-Sprache Deutsch ist – sonst Englisch. */
-    static boolean de() {
-        return "de".equals(Locale.getDefault().getLanguage());
-    }
-
-    static String tr(String de, String en) {
-        return de() ? de : en;
     }
 
     static int idFor(String machine) {
@@ -167,7 +157,7 @@ public class LiveRunService extends Service {
         List<LiveRun> live = new ArrayList<>();
         for (LiveRun r : load(this)) {
             if (r.end <= now) {
-                // Abgelaufen – ab hier übernimmt die „fertig“-Erinnerung.
+                // Expired – from here on the “done” reminder takes over.
                 prefs(this).edit().remove(r.machine).apply();
                 nm(this).cancel(idFor(r.machine));
             } else {
@@ -177,7 +167,7 @@ public class LiveRunService extends Service {
 
         if (live.isEmpty()) {
             if (foregroundId == null) {
-                // Per startForegroundService gestartet: einmal Vordergrund, sonst beendet Android die App.
+                // Started via startForegroundService: go foreground once, otherwise Android kills the app.
                 goForeground(999, placeholder());
             }
             stopForegroundCompat();
@@ -218,15 +208,15 @@ public class LiveRunService extends Service {
     private void ensureChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
         NotificationManager nm = nm(this);
-        nm.deleteNotificationChannel("wash_live"); // alter gemeinsamer Kanal (0.1/0.2)
+        nm.deleteNotificationChannel("wash_live"); // old shared channel (0.1/0.2)
         for (String m : MACHINES) {
-            String label = "wash".equals(m) ? tr("Waschmaschine", "Washer") : tr("Trockner", "Dryer");
+            String label = getString("wash".equals(m) ? R.string.wash_live_washer : R.string.wash_live_dryer);
             if (nm.getNotificationChannelGroup(m) == null) {
                 nm.createNotificationChannelGroup(new NotificationChannelGroup(m, label));
             }
             if (nm.getNotificationChannel(channelFor(m)) != null) continue;
-            NotificationChannel ch = new NotificationChannel(channelFor(m), tr("Läuft gerade", "Running"), NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription(tr("Dauerhafte Anzeige mit Restzeit und Fortschritt.", "Persistent display with time left and progress."));
+            NotificationChannel ch = new NotificationChannel(channelFor(m), getString(R.string.wash_live_running), NotificationManager.IMPORTANCE_LOW);
+            ch.setDescription(getString(R.string.wash_live_running_desc));
             ch.setGroup(m);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);
@@ -257,7 +247,7 @@ public class LiveRunService extends Service {
         Notification.Builder b = builder(r.machine)
                 .setSmallIcon(R.drawable.ic_stat_wash)
                 .setContentTitle(r.title)
-                .setContentText(tr("Fertig um ", "Done at ") + clock + " · " + r.program)
+                .setContentText(getString(R.string.wash_live_done_at, clock, r.program))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setCategory(Notification.CATEGORY_PROGRESS)
@@ -266,22 +256,22 @@ public class LiveRunService extends Service {
                 .setUsesChronometer(true)
                 .setProgress(100, pct, false)
                 .setContentIntent(pending(r.machine, null, 0))
-                .addAction(new Notification.Action.Builder((Icon) null, tr("Schon fertig", "Already done"), pending(r.machine, "finish", 1)).build())
-                .addAction(new Notification.Action.Builder((Icon) null, tr("Zur Übersicht", "Overview"), pending(r.machine, "overview", 2)).build());
+                .addAction(new Notification.Action.Builder((Icon) null, getString(R.string.wash_live_already_done), pending(r.machine, "finish", 1)).build())
+                .addAction(new Notification.Action.Builder((Icon) null, getString(R.string.wash_live_overview), pending(r.machine, "overview", 2)).build());
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) b.setChronometerCountDown(true);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) b.setTimeoutAfter(r.end - now);
-        if (Build.VERSION.SDK_INT >= 36) promote(b, minsLeft + " Min");
+        if (Build.VERSION.SDK_INT >= 36) promote(b, getString(R.string.wash_live_minutes, minsLeft));
         return b.build();
     }
 
-    /** Android 16: als Live Update mit Chip in der Statusleiste anfragen. */
+    /** Android 16: request a Live Update with a chip in the status bar. */
     private void promote(Notification.Builder b, String chip) {
         try {
             b.getClass().getMethod("setRequestPromotedOngoing", boolean.class).invoke(b, true);
             b.getClass().getMethod("setShortCriticalText", CharSequence.class).invoke(b, chip);
         } catch (Exception ignored) {
-            // Ohne die API bleibt es eine normale Meldung mit Balken.
+            // Without the API it stays a normal notification with a bar.
         }
     }
 

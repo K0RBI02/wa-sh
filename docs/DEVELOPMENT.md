@@ -92,17 +92,18 @@ On iOS notifications are threaded per machine.
 
 ```bash
 flutter analyze
-flutter test        # core logic: durations, parallel machines, persistence, HA pairing
+flutter test        # core logic, plus every screen in every language on a small phone
 
 pip install pytest-homeassistant-custom-component
 python -m pytest    # Home Assistant integration against a real Home Assistant
 ```
 
-Two GitHub Actions workflows:
+Three GitHub Actions workflows:
 
 - **CI** (app): setup, analyze, tests, release APK as an artifact under *Actions → Artifacts*.
   Skipped when only the integration or Markdown files change.
 - **Home Assistant**: pytest, `hassfest`, HACS validation.
+- **Screenshots**: renders the store screenshots (see [Screenshots](#screenshots)).
 
 ## Release
 
@@ -147,7 +148,7 @@ feature graphic come from `fastlane/metadata/android/` automatically.
 4. Open a merge request (“New app: wa:sh”). The F-Droid team reviews it; once merged,
    new tags are picked up automatically (`UpdateCheckMode: Tags`).
 
-Store listings for F-Droid / Play live in `fastlane/metadata/android/` (`en-US`, `de-DE`),
+Store listings for F-Droid / Play live in `fastlane/metadata/android/` (one folder per language),
 privacy notes in [`PRIVACY.md`](../PRIVACY.md), all changes in [`CHANGELOG.md`](../CHANGELOG.md).
 
 ## Code layout
@@ -167,7 +168,8 @@ lib/
   screens/start_screen.dart step 1
   screens/machine_flow.dart steps 2 and 3
   screens/programs_sheet.dart “My programs” (settings)
-  l10n.dart                 all texts, German and English
+  l10n.dart                 list of all texts, picks the language
+  l10n/                     one file per language
 packages/wash_live/          (generated) native plugin for the “running” display
 tool/wash_live/              its sources: android/ (Java), ios/ (Swift), lib/
 tool/ios_widget/             iOS widget extension (Live Activity, Dynamic Island)
@@ -181,10 +183,37 @@ The README images are generated from the app's doodles: `python3 tool/doodles_to
 
 ## Languages
 
-All texts live in `lib/l10n.dart` (German and English, no code generator – texts are
-also needed outside widgets, e.g. for notifications and quick actions). The app follows
-the system language and switches live; Android 13+ and iOS also offer a per-app
-language setting. The native “running” display (Java/Swift) picks the language itself.
+English, German, Spanish, French, Italian, Dutch, Polish and Portuguese (Brazil). US
+English is a small variant with American spelling and starter programs without °C.
+
+The app takes the first of the user's preferred languages that it speaks, otherwise
+English, and switches live. Android 13+ and iOS also offer a per-app language setting.
+There is no code generator, because texts are also needed outside widgets (notifications,
+quick actions).
+
+Texts live in these places:
+
+| What | Where |
+|---|---|
+| App | `lib/l10n/<code>.dart`, listed in `S.all` in `lib/l10n.dart` |
+| Android “running” notification and widget | `tool/wash_live/android/res/values-<code>/wash_strings.xml` |
+| Android per-app language setting | `tool/android_res/xml/locales_config.xml` |
+| iOS Live Activity | `languages` in `tool/ios_widget/WashLiveWidget.swift` |
+| iOS per-app language setting | `LANGUAGES` in `tool/setup.py` |
+| Home Assistant | `custom_components/wash/translations/<code>.json`, `DEFAULT_NAMES` in `const.py` |
+| Website | `docs/i18n.js`, plus the menu and `hreflang` links in `docs/index.html` |
+| Stores | `fastlane/metadata/android/<locale>/` |
+
+To add a language, copy the English version in each place. The app is the important
+one; the others can follow. `flutter analyze` reports texts that are missing,
+`flutter test` checks that every screen fits a small phone in every language, and
+`python -m pytest` checks the integration's translations.
+
+## Screenshots
+
+`tool/screenshots/screenshots_test.dart` renders the store screenshots from the real app
+code in every language. Run the **Screenshots** workflow on a branch: it commits the
+images to `fastlane/metadata/android/<locale>/images/phoneScreenshots/`.
 
 ## Accessibility
 

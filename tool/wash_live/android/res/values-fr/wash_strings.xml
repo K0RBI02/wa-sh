@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “Running” notification -->
+    <string name="wash_live_washer">Lave-linge</string>
+    <string name="wash_live_dryer">Sèche-linge</string>
+    <string name="wash_live_running">En marche</string>
+    <string name="wash_live_running_desc">Affichage permanent du temps restant et de la progression.</string>
+    <string name="wash_live_done_at">Fini à %1$s · %2$s</string>
+    <string name="wash_live_minutes">%1$d min</string>
+    <string name="wash_live_already_done">Déjà fini</string>
+    <string name="wash_live_overview">Accueil</string>
+
+    <!-- Home screen widget -->
+    <string name="wash_widget_description">Lave-linge et sèche-linge en un coup d’œil</string>
+    <string name="wash_widget_wash">Laver</string>
+    <string name="wash_widget_dry">Sécher</string>
+    <string name="wash_widget_done_at">fin %1$s</string>
+    <string name="wash_widget_done">Fini !</string>
+    <string name="wash_widget_collect">Va chercher ton linge</string>
+    <string name="wash_widget_free">libre</string>
+    <string name="wash_widget_tap">Touche pour lancer le programme 1</string>
+</resources>

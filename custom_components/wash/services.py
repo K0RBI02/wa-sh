@@ -1,4 +1,4 @@
-"""Aktionen wash.start und wash.collect – z. B. für Automationen oder Sprachbefehle."""
+"""Actions wash.start and wash.collect – e.g. for automations or voice commands."""
 
 from __future__ import annotations
 

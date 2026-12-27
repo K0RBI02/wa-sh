@@ -1,0 +1,18 @@
+La machine est à la cave ou à la buanderie de l’immeuble, et on l’oublie aussitôt. wa:sh lance le minuteur, te prévient à temps et te dit quand aller chercher ton linge.
+
+<b>Aussi simple que ça</b>
+1. Lancer : choisis la machine et un programme favori, ou règle une durée libre
+2. Rester zen : temps restant et progression toujours visibles, rappel 10 minutes avant la fin
+3. Récupérer : une notification dès que c’est fini, et une relance si le linge est encore là-bas
+
+<b>Et aussi</b>
+• Lave-linge et sèche-linge tournent séparément, même en même temps
+• Affichage permanent avec compte à rebours et barre de progression, Live Update sur Android 16
+• Widget d’écran d’accueil avec les deux machines
+• Démarrage avec un autocollant NFC collé sur la machine
+• Notifications par machine, chaque type réglable
+• Lancement rapide depuis l’icône de l’app
+• En option : intégration Home Assistant
+• Sans pub, sans compte, sans traqueur
+
+En français, anglais, allemand, espagnol, italien, néerlandais, polonais et portugais.

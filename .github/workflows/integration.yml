@@ -6,6 +6,7 @@ on:
     paths: ["custom_components/**", "tests/**", "hacs.json", ".github/workflows/integration.yml"]
   pull_request:
     paths: ["custom_components/**", "tests/**", "hacs.json"]
+  workflow_dispatch:
 
 jobs:
   tests:
@@ -32,4 +33,3 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          ignore: brands

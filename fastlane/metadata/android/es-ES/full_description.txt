@@ -1,0 +1,18 @@
+La lavadora está en el sótano o en la lavandería del edificio, y enseguida te olvidas de ella. wa:sh pone el temporizador, te avisa a tiempo y te dice cuándo ir a por la ropa.
+
+<b>Así de sencillo</b>
+1. Iniciar: elige la máquina y un programa favorito, o fija otro tiempo
+2. Con calma: tiempo restante y progreso siempre a la vista, aviso 10 minutos antes del final
+3. A por la ropa: una notificación en cuanto termine y un recordatorio si sigue allí
+
+<b>Además</b>
+• Lavadora y secadora funcionan por separado, también a la vez
+• Aviso permanente con cuenta atrás y barra de progreso, Live Update en Android 16
+• Widget para la pantalla de inicio con las dos máquinas
+• Inicio con una etiqueta NFC en la propia máquina
+• Notificaciones por máquina, cada tipo ajustable
+• Inicio rápido desde el icono de la app
+• Opcional: integración con Home Assistant
+• Sin anuncios, sin cuenta, sin rastreadores
+
+En español, inglés, alemán, francés, italiano, neerlandés, polaco y portugués.

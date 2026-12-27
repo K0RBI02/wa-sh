@@ -10,11 +10,11 @@ import '../widgets/doodles.dart';
 import 'start_screen.dart';
 import '../l10n.dart';
 
-/// Dieser Screen ist eine Pastell-Insel: immer die hellen Farben, auch im Dunkelmodus.
+/// This screen is a pastel island: always the light colours, even in dark mode.
 const c = Pal.day;
 
-/// Schritt 2 (läuft) und Schritt 3 (abholen) für eine Maschine.
-/// Wechselt von selbst, sobald die Zeit um ist.
+/// Step 2 (running) and step 3 (collect) for one machine.
+/// Switches by itself as soon as the time is up.
 class MachineFlow extends StatelessWidget {
   const MachineFlow({super.key, required this.machine});
 
@@ -28,7 +28,7 @@ class MachineFlow extends StatelessWidget {
     final now = DateTime.now();
 
     if (run == null) {
-      // Abgeholt oder gestoppt (evtl. von woanders) – zurück zum Start.
+      // Collected or stopped (possibly from elsewhere) – back to the home screen.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (context.mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
           Navigator.of(context).maybePop();
@@ -84,7 +84,7 @@ class _RunningView extends StatelessWidget {
       children: [
         StepBar(active: 1, progress: run.progress(now)),
         const SizedBox(height: 32),
-        Text(t.relaxTitle, style: display(58, c.ink)),
+        Headline(t.relaxTitle),
         Expanded(
           child: Center(
             child: FittedBox(fit: BoxFit.scaleDown, child: Doodle(machineRunning(c.green), width: 280)),
@@ -113,15 +113,17 @@ class _RunningView extends StatelessWidget {
               onTap: () => Navigator.of(context).popUntil((r) => r.isFirst),
             ),
             const SizedBox(width: 20),
-            Tap(
-              onTap: () {
-                HapticFeedback.lightImpact();
-                store.finishNow(m);
-              },
-              radius: 12,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-                child: Text(t.alreadyDone, style: font(size: 15, weight: FontWeight.w600, color: c.ink)),
+            Flexible(
+              child: Tap(
+                onTap: () {
+                  HapticFeedback.lightImpact();
+                  store.finishNow(m);
+                },
+                radius: 12,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+                  child: Text(t.alreadyDone, style: font(size: 15, weight: FontWeight.w600, color: c.ink)),
+                ),
               ),
             ),
           ],
@@ -163,7 +165,7 @@ class _DoneViewState extends State<_DoneView> {
       children: [
         const StepBar(active: 2),
         const SizedBox(height: 32),
-        Text(t.basementTitle, style: display(58, c.ink)),
+        Headline(t.basementTitle),
         Expanded(
           child: Center(
             child: FittedBox(fit: BoxFit.scaleDown, child: Doodle(laundryDone(c.peach), width: 280)),
@@ -177,8 +179,12 @@ class _DoneViewState extends State<_DoneView> {
           child: Row(children: [
             Icon(Icons.alarm, size: 22, color: c.ink),
             const SizedBox(width: 12),
-            Text(t.doneSpace, style: font(size: 14, color: c.sub)),
-            Text(_since(), style: font(size: 14, weight: FontWeight.w600, color: c.ink)),
+            Expanded(
+              child: Text.rich(TextSpan(children: [
+                TextSpan(text: t.doneSpace, style: font(size: 14, color: c.sub)),
+                TextSpan(text: _since(), style: font(size: 14, weight: FontWeight.w600, color: c.ink)),
+              ])),
+            ),
           ]),
         ),
         if (dryerFree) ...[
@@ -189,8 +195,8 @@ class _DoneViewState extends State<_DoneView> {
             child: InkWell(
               borderRadius: BorderRadius.circular(18),
               onTap: () {
-                // Erst weiter navigieren, dann den Slot freigeben – sonst
-                // schließt sich dieser Screen vorher von selbst.
+                // Navigate first, then free the slot – otherwise this
+                // screen would close itself before that.
                 Navigator.of(context).pushReplacement(
                   MaterialPageRoute(builder: (_) => const StartScreen(machine: Machine.dry)),
                 );

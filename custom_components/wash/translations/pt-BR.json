@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar o wa:sh – 1/3",
+        "description": "Conecta o app wa:sh ao Home Assistant. Em seguida você receberá um código de pareamento para o app.",
+        "data": {
+          "name": "Nome"
+        },
+        "data_description": {
+          "name": "Usado como área e título, por exemplo “Lavanderia”."
+        }
+      },
+      "expired": {
+        "title": "Código expirado",
+        "description": "Nenhum celular foi pareado em 10 minutos. **Enviar** cria um novo código."
+      },
+      "pair": {
+        "title": "Configurar o wa:sh – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Digite este código no app wa:sh:\n\n# {code}\n\n**App:** Menu → Meus programas → Home Assistant → informe o endereço e o código, toque em **Parear**.\n\nEsta janela espera e continua sozinha assim que o celular for pareado. O código vale por {minutes} minutos."
+    },
+    "create_entry": {
+      "default": "## ✓ Pareado – 3/3\n\nO celular agora informa **{name}**. Lavadora e secadora aparecem como dispositivos próprios.\n\nPara parear outro celular, use **Configurar** na entrada."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Código expirado",
+        "description": "Nenhum celular foi pareado em 10 minutos. **Enviar** cria um novo código."
+      },
+      "pair": {
+        "title": "Parear outro celular"
+      }
+    },
+    "progress": {
+      "pair": "Digite este código no app wa:sh:\n\n# {code}\n\n**App:** Menu → Meus programas → Home Assistant → informe o endereço e o código, toque em **Parear**.\n\nEsta janela espera e continua sozinha assim que o celular for pareado. O código vale por {minutes} minutos."
+    },
+    "abort": {
+      "paired": "## ✓ Pareado\n\nO celular agora informa **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Lavadora"
+    },
+    "dry": {
+      "name": "Secadora"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "Funcionando"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Livre",
+          "running": "Funcionando",
+          "finished": "Concluída"
+        }
+      },
+      "finish": {
+        "name": "Termina às"
+      },
+      "remaining": {
+        "name": "Tempo restante"
+      },
+      "progress": {
+        "name": "Progresso"
+      },
+      "program": {
+        "name": "Programa"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Programa a iniciar"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Iniciar"
+      },
+      "collect": {
+        "name": "Recolhida"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Iniciar",
+      "description": "Inicia o timer de uma máquina; o app assume na próxima vez que for aberto.",
+      "fields": {
+        "machine": {
+          "name": "Máquina",
+          "description": "Lavadora ou secadora."
+        },
+        "program": {
+          "name": "Programa",
+          "description": "Nome ou número (1/2) de um programa do app. Vazio: o selecionado."
+        },
+        "minutes": {
+          "name": "Minutos",
+          "description": "Duração própria em vez de um programa."
+        },
+        "config_entry_id": {
+          "name": "Entrada",
+          "description": "Necessário apenas com várias lavanderias."
+        }
+      }
+    },
+    "collect": {
+      "name": "Recolhida",
+      "description": "Roupa recolhida ou timer cancelado: a máquina fica livre de novo.",
+      "fields": {
+        "machine": {
+          "name": "Máquina",
+          "description": "Lavadora ou secadora."
+        },
+        "config_entry_id": {
+          "name": "Entrada",
+          "description": "Necessário apenas com várias lavanderias."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Lavadora",
+        "dry": "Secadora"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "O wa:sh não está configurado."
+    },
+    "unknown_program": {
+      "message": "Programa não encontrado. Abra o app primeiro para que ele envie os programas."
+    }
+  }
+}

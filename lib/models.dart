@@ -4,7 +4,6 @@ enum Machine { wash, dry }
 
 extension MachineX on Machine {
   String get label => t.machine(this);
-  String get shortLabel => t.machineShort(this);
   String get verb => t.verb(this);
   int get notificationBase => this == Machine.wash ? 100 : 200;
 }
@@ -24,7 +23,7 @@ class Program {
       Program(j['name'] as String, (j['minutes'] as num).toInt());
 }
 
-/// Ein laufender (oder fertiger, aber noch nicht abgeholter) Durchgang.
+/// A running load (or one that is done but not collected yet).
 class Run {
   const Run({required this.machine, required this.programName, required this.start, required this.end});
 
@@ -63,10 +62,10 @@ class Run {
       );
 }
 
-/// Startprogramme für neue Installationen – in der Sprache des Geräts.
+/// Starter programs for new installations – in the device language.
 Map<Machine, List<Program>> get defaultPrograms => {for (final m in Machine.values) m: t.defaultPrograms(m)};
 
-/// Wie viele Minuten vor Ende erinnert wird.
+/// How many minutes before the end the reminder comes.
 const reminderLead = Duration(minutes: 10);
 
 String formatDuration(int minutes) {
@@ -75,5 +74,12 @@ String formatDuration(int minutes) {
   return '$h:${m.toString().padLeft(2, '0')} ${t.hoursUnit}';
 }
 
-String formatClock(DateTime time) =>
-    '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+/// 24-hour or 12-hour clock – follows the system setting.
+bool use24HourClock = true;
+
+String formatClock(DateTime time) {
+  final minute = time.minute.toString().padLeft(2, '0');
+  if (use24HourClock) return '${time.hour.toString().padLeft(2, '0')}:$minute';
+  final hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+  return '$hour:$minute\u00a0${time.hour < 12 ? 'AM' : 'PM'}';
+}

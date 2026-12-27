@@ -4,7 +4,7 @@ import UIKit
 import ActivityKit
 #endif
 
-/// Brücke zwischen Flutter und der Live Activity (iOS).
+/// Bridge between Flutter and the Live Activity (iOS).
 public class WashLivePlugin: NSObject, FlutterPlugin {
     private var channel: FlutterMethodChannel?
     private var launch: [String: String]?
@@ -34,7 +34,7 @@ public class WashLivePlugin: NSObject, FlutterPlugin {
             result(launch)
             launch = nil
         case "openNotificationSettings":
-            // iOS 16+: direkt zu den Mitteilungen der App, sonst zu ihren Einstellungen.
+            // iOS 16+: straight to the app's notifications, otherwise to its settings.
             var target = UIApplication.openSettingsURLString
             if #available(iOS 16.0, *) { target = UIApplication.openNotificationSettingsURLString }
             if let url = URL(string: target) { UIApplication.shared.open(url) }
@@ -44,7 +44,7 @@ public class WashLivePlugin: NSObject, FlutterPlugin {
         }
     }
 
-    // MARK: Tipps auf die Live Activity (wash://open?machine=…&action=…)
+    // MARK: Taps on the Live Activity (wash://open?machine=…&action=…)
 
     public func application(
         _ application: UIApplication,
@@ -76,8 +76,8 @@ public class WashLivePlugin: NSObject, FlutterPlugin {
               let machine = items.first(where: { $0.name == "machine" })?.value
         else { return nil }
         var data = ["machine": machine]
-        // wash://start?machine=…&program=1 (bzw. &minutes=90) – z. B. aus einem
-        // Kurzbefehl, der beim Scannen eines NFC-Stickers den Link öffnet.
+        // wash://start?machine=…&program=1 (or &minutes=90) – e.g. from a
+        // shortcut that opens the link when an NFC sticker is scanned.
         if url.host == "start" { data["action"] = "start" }
         for key in ["action", "program", "minutes", "name"] where data[key] == nil {
             if let value = items.first(where: { $0.name == key })?.value { data[key] = value }
@@ -110,7 +110,7 @@ enum LiveActivities {
                 pushType: nil
             )
         } catch {
-            NSLog("WashLive: Live Activity nicht gestartet: \(error)")
+            NSLog("WashLive: Live Activity not started: \(error)")
         }
     }
 

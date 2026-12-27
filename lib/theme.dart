@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'models.dart';
 
-/// Ein Farbsatz – hell oder dunkel.
+/// A colour set – light or dark.
 class Pal {
   const Pal._({
     required this.ink,
@@ -19,8 +19,8 @@ class Pal {
 
   final Color ink, doodle, bg, white, sub, muted, line, good, bad;
 
-  // Die Pastelltöne bleiben auch im Dunkelmodus hell – Karten und Schritt-
-  // Screens sind „helle Inseln“ (siehe [Pastel]).
+  // The pastels stay light in dark mode too – cards and step screens are
+  // “light islands” (see [Pastel]).
   Color get pink => const Color(0xFFF7D6D2);
   Color get green => const Color(0xFFEEF6DC);
   Color get peach => const Color(0xFFFCE3CF);
@@ -51,18 +51,18 @@ class Pal {
   );
 }
 
-/// Farben der App. Hell und dunkel – umgeschaltet über [C.dark], das die App
-/// aus der Systemeinstellung setzt. Auf Pastellflächen gilt immer der helle
-/// Satz: dort [C.of] statt der statischen Getter verwenden.
+/// The app's colours. Light and dark – switched via [C.dark], which the app
+/// sets from the system setting. On pastel surfaces the light set always
+/// applies: use [C.of] there instead of the static getters.
 class C {
   C._();
 
   static bool dark = false;
 
-  /// Farbsatz für dunkle/helle Grundflächen (folgt dem System).
+  /// Colour set for dark/light base surfaces (follows the system).
   static Pal get current => dark ? Pal.night : Pal.day;
 
-  /// Farbsatz an dieser Stelle im Baum – innerhalb von [Pastel] immer hell.
+  /// Colour set at this place in the tree – always light inside [Pastel].
   static Pal of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<Pastel>() != null ? Pal.day : current;
 
@@ -82,7 +82,7 @@ class C {
   static Color machine(Machine m) => current.machine(m);
 }
 
-/// Ganzer Screen als Pastell-Insel: helle Farben und dunkle Statusleisten-Symbole.
+/// Whole screen as a pastel island: light colours and dark status bar icons.
 Widget pastelScreen(Widget child) => Pastel(
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
@@ -90,8 +90,8 @@ Widget pastelScreen(Widget child) => Pastel(
       ),
     );
 
-/// Helle Insel: Pastellkarten und -screens behalten im Dunkelmodus ihre hellen
-/// Farben und dunkle Schrift. Setzt auch dunkle Statusleisten-Symbole.
+/// Light island: pastel cards and screens keep their light colours and dark
+/// text in dark mode. Also sets dark status bar icons.
 class Pastel extends InheritedWidget {
   const Pastel({super.key, required super.child});
 
@@ -99,7 +99,7 @@ class Pastel extends InheritedWidget {
   bool updateShouldNotify(Pastel oldWidget) => false;
 }
 
-/// Instrument Sans liegt fest in der App (assets/fonts), kein Download nötig.
+/// Instrument Sans is bundled with the app (assets/fonts), no download needed.
 const fontFamily = 'InstrumentSans';
 
 TextStyle font({
@@ -120,7 +120,7 @@ TextStyle font({
       fontFeatures: features,
     );
 
-/// Große zweizeilige Überschrift im Stil der Vorlage („Risk / Brave“).
+/// Large two-line headline.
 TextStyle display([double size = 58, Color? color]) =>
     font(size: size, weight: FontWeight.w600, height: 0.95, spacing: -0.035 * size, color: color);
 
@@ -139,5 +139,5 @@ ThemeData buildTheme() {
   );
 }
 
-/// Sanfte Standard-Kurve für Breiten- und Farbwechsel.
+/// Soft default curve for width and colour changes.
 const easeOut = Cubic(0.2, 0.8, 0.2, 1);

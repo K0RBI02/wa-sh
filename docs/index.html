@@ -3,20 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wa:sh – never forget your laundry in the basement again</title>
-<meta name="description" content="A small laundry timer for washer and dryer – for Android, iOS and Home Assistant. Create an NFC sticker that starts the timer right at the machine.">
+<title>wa:sh – never forget your laundry again</title>
+<meta name="description" content="A free, open-source laundry timer for washer and dryer – for Android, iOS and Home Assistant. No account, no ads, eight languages.">
+<link rel="canonical" href="https://k0rbi02.github.io/wa-sh/">
+<link rel="alternate" hreflang="en" href="https://k0rbi02.github.io/wa-sh/">
+<link rel="alternate" hreflang="de" href="https://k0rbi02.github.io/wa-sh/?lang=de">
+<link rel="alternate" hreflang="es" href="https://k0rbi02.github.io/wa-sh/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://k0rbi02.github.io/wa-sh/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://k0rbi02.github.io/wa-sh/?lang=it">
+<link rel="alternate" hreflang="nl" href="https://k0rbi02.github.io/wa-sh/?lang=nl">
+<link rel="alternate" hreflang="pl" href="https://k0rbi02.github.io/wa-sh/?lang=pl">
+<link rel="alternate" hreflang="pt" href="https://k0rbi02.github.io/wa-sh/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://k0rbi02.github.io/wa-sh/">
 <meta property="og:title" content="wa:sh – never forget your laundry again">
-<meta property="og:description" content="A calm laundry timer for washer and dryer. Android, iOS and Home Assistant. No account, no tracking.">
+<meta property="og:description" content="A calm laundry timer for washer and dryer. Android, iOS and Home Assistant. Free, open source, no account, no tracking.">
 <meta property="og:image" content="https://k0rbi02.github.io/wa-sh/img/social-preview.png">
 <meta property="og:url" content="https://k0rbi02.github.io/wa-sh/">
 <meta name="twitter:card" content="summary_large_image">
-<!-- SVG-Favicon wechselt selbst mit hell/dunkel; PNG als Rückfall (z. B. Safari). -->
+<!-- The SVG favicon switches between light and dark itself; PNG as fallback (e.g. Safari). -->
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="img/icon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "wa:sh",
+  "description": "A calm laundry timer for washer and dryer. Reminds you before the laundry is done, when it is done, and nudges you if it is still sitting there.",
+  "url": "https://k0rbi02.github.io/wa-sh/",
+  "image": "https://k0rbi02.github.io/wa-sh/img/social-preview.png",
+  "operatingSystem": "Android, iOS",
+  "applicationCategory": "LifestyleApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "inLanguage": ["en", "de", "es", "fr", "it", "nl", "pl", "pt-BR"]
+}
+</script>
 <style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSans-Regular.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 500; font-display: swap; src: url("fonts/InstrumentSans-Medium.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url("fonts/InstrumentSans-SemiBold.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Sans"; font-weight: 700; font-display: swap; src: url("fonts/InstrumentSans-Bold.woff2") format("woff2"); }
   :root {
     --ink: #212529; --bg: #f5f6f7; --card: #ffffff; --sub: #3b4046; --muted: #5c6168; --line: #d6d9dc;
     --pink: #f7d6d2; --green: #eef6dc; --peach: #fce3cf; --good: #3e8e41; --bad: #c0392b;
@@ -26,7 +52,7 @@
       --ink: #eceef0; --bg: #121416; --card: #1e2125; --sub: #c4c9ce; --muted: #a9afb5; --line: #3a3f45;
       --good: #6cc070; --bad: #ef7a6d;
     }
-    /* Pastellkarten bleiben hell – mit dunkler Schrift, wie in der App. */
+    /* Pastel cards stay light with dark text, just like in the app. */
     .step { color: #212529; }
     .step p { color: #3b4046; }
   }
@@ -34,15 +60,22 @@
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", system-ui, sans-serif; }
   a { color: inherit; text-underline-offset: 3px; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.03em; text-decoration: none; }
   .brand img { width: 36px; height: 36px; }
-  .lang { display: inline-flex; background: var(--card); border-radius: 999px; padding: 4px; }
-  .lang button { border: 0; background: transparent; color: var(--ink); font: 600 14px "Instrument Sans", sans-serif; padding: 8px 14px; min-height: 36px; border-radius: 999px; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
-  .hero { padding: 48px 0 32px; }
-  h1 { font-size: clamp(44px, 8vw, 76px); line-height: 0.95; letter-spacing: -0.04em; font-weight: 600; margin: 0 0 20px; max-width: 12ch; }
+  .lang { position: relative; display: inline-flex; align-items: center; }
+  .lang select { appearance: none; border: 0; background: var(--card); color: var(--ink); font: 600 15px "Instrument Sans", system-ui, sans-serif; min-height: 44px; padding: 0 40px 0 18px; border-radius: 999px; cursor: pointer; }
+  .lang select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .lang svg { position: absolute; right: 16px; pointer-events: none; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; padding: 40px 0 32px; }
+  .phones { display: flex; justify-content: center; align-items: center; }
+  .phones img { display: block; width: 40%; height: auto; border-radius: 26px; border: 6px solid #212529; background: #212529; }
+  .phones img:nth-child(1) { margin-right: -10%; transform: translateY(7%); }
+  .phones img:nth-child(2) { position: relative; z-index: 1; }
+  .phones img:nth-child(3) { margin-left: -10%; transform: translateY(7%); }
+  .hint { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+  h1 { font-size: clamp(42px, 6.4vw, 66px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 600; margin: 0 0 20px; }
   .lead { font-size: 20px; color: var(--sub); max-width: 52ch; margin: 0 0 28px; }
   .pills { display: flex; flex-wrap: wrap; gap: 10px; }
   .pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--card); font-weight: 600; text-decoration: none; border: 0; font-size: 16px; font-family: inherit; cursor: pointer; }
@@ -85,8 +118,9 @@
   .note p { margin: 0 0 18px; }
   footer { margin: 80px 0 40px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   @media (max-width: 760px) {
-    .steps, .features, .nfc { grid-template-columns: 1fr; }
-    .hero { padding-top: 24px; }
+    .steps, .features, .nfc, .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding-top: 24px; gap: 32px; }
+    .phones img { border-width: 5px; border-radius: 22px; }
     .seg span { padding: 0 10px; font-size: 14px; white-space: nowrap; }
     .seg label { flex: 1 1 auto; }
   }
@@ -97,20 +131,37 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="img/dark_icon@2x.png"><img src="img/icon@2x.png" alt=""></picture>wa:sh</a>
-    <div class="lang" role="group" aria-label="Language / Sprache">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
-    </div>
+    <label class="lang">
+      <select id="lang" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="nl" lang="nl">Nederlands</option>
+        <option value="pl" lang="pl">Polski</option>
+        <option value="pt" lang="pt">Português</option>
+      </select>
+      <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg>
+    </label>
   </header>
 
   <main>
     <section class="hero">
-      <h1 data-i18n="heroTitle">Never forget your laundry again.</h1>
-      <p class="lead" data-i18n="heroLead">In apartment buildings the washer and dryer live in the basement – and then you forget them. wa:sh sets the timer, reminds you in time and tells you when to head down.</p>
-      <div class="pills">
-        <a class="pill" href="https://github.com/K0RBI02/wa-sh/releases" data-i18n="download">Download for Android</a>
-        <a class="pill ghost" href="#nfc" data-i18n="makeSticker">Make an NFC sticker</a>
-        <a class="pill ghost" href="https://github.com/K0RBI02/wa-sh">GitHub</a>
+      <div>
+        <h1 data-i18n="heroTitle">Never forget your laundry again.</h1>
+        <p class="lead" data-i18n="heroLead">The washer is in the basement or in the shared laundry room – and then you forget about it. wa:sh sets the timer, reminds you in time and tells you when to head down.</p>
+        <div class="pills">
+          <a class="pill" href="https://github.com/K0RBI02/wa-sh/releases/latest" data-i18n="download">Download for Android</a>
+          <a class="pill ghost" href="#nfc" data-i18n="makeSticker">Make an NFC sticker</a>
+          <a class="pill ghost" href="https://github.com/K0RBI02/wa-sh">GitHub</a>
+        </div>
+        <p class="hint" data-i18n="heroNote">Free and open source. No account, no ads.</p>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <img data-shot="start" src="img/screens/en/start.webp" width="540" height="1080" alt="">
+        <img data-shot="running" src="img/screens/en/running.webp" width="540" height="1080" alt="">
+        <img data-shot="done" src="img/screens/en/done.webp" width="540" height="1080" alt="">
       </div>
     </section>
 
@@ -127,7 +178,7 @@
       <li><b data-i18n="f2">Always in view</b><span data-i18n="f2t">Live Update on Android 16, Live Activity on iPhone.</span></li>
       <li><b data-i18n="f3">Reminds without nagging</b><span data-i18n="f3t">Almost done, done, and a nudge if it’s still down there.</span></li>
       <li><b data-i18n="f4">Home Assistant</b><span data-i18n="f4t">Washer and dryer as devices – start, collect, automate.</span></li>
-      <li><b data-i18n="f5">Light and dark</b><span data-i18n="f5t">Follows your phone, in English and German.</span></li>
+      <li><b data-i18n="f5">Eight languages</b><span data-i18n="f5t">Follows your phone’s language from version 0.7.0. In light and dark.</span></li>
       <li><b data-i18n="f6">Private</b><span data-i18n="f6t">No account, no ads, no trackers. Open source.</span></li>
     </ul>
 
@@ -161,14 +212,14 @@
         <p class="status" id="status" role="status"></p>
       </form>
       <div class="note">
-        <h3 data-i18n="howAndroid">Android</h3>
+        <h3>Android</h3>
         <ol>
           <li data-i18n="a1">Open this page in Chrome on your phone.</li>
           <li data-i18n="a2">Tap “Write to sticker” and hold the sticker to the back of the phone.</li>
           <li data-i18n="a3">Stick it on the machine. Tap the phone on it – the timer runs.</li>
         </ol>
         <p data-i18n="noWebNfc">No Web NFC (e.g. Firefox)? Copy the link and write it as a URL record with any NFC app.</p>
-        <h3 data-i18n="howIos">iPhone</h3>
+        <h3>iPhone</h3>
         <p data-i18n="ios">iOS only opens web links from stickers. Use the Shortcuts app instead: Automation → NFC → scan the sticker → action “Open URLs” with the link above.</p>
         <p data-i18n="programHint">“Program 1/2” are the two favourites you set in the app.</p>
       </div>
@@ -176,74 +227,50 @@
   </main>
 
   <footer>
-    <span>wa:sh · MIT</span>
+    <span>wa:sh · Apache 2.0</span>
     <a href="https://github.com/K0RBI02/wa-sh">GitHub</a>
     <a href="https://github.com/K0RBI02/wa-sh/blob/main/docs/HOME-ASSISTANT.md">Home Assistant</a>
     <a href="https://github.com/K0RBI02/wa-sh/blob/main/PRIVACY.md" data-i18n="privacy">Privacy</a>
   </footer>
 </div>
 
+<script src="i18n.js"></script>
 <script>
-const DE = {
-  heroTitle: 'Nie wieder Wäsche vergessen.',
-  heroLead: 'In Wohnanlagen stehen Waschmaschine und Trockner im Keller – und dann vergisst man sie. wa:sh stellt den Timer, erinnert dich rechtzeitig und sagt Bescheid, wenn du runter musst.',
-  download: 'Für Android laden', makeSticker: 'NFC-Sticker erstellen',
-  howTitle: 'Drei Schritte.',
-  s1: '1 · Starten', s1t: 'Waschmaschine oder Trockner wählen, Lieblingsprogramm antippen – oder eigene Zeit einstellen.',
-  s2: '2 · Ruhig bleiben', s2t: 'Countdown und Fortschritt laufen mit, auch auf dem Sperrbildschirm. Erinnerung 10 Minuten vor Ende.',
-  s3: '3 · Ab in den Keller', s3t: 'Fertig! Abholen, „in 5 Minuten nochmal erinnern“ – oder direkt weiter in den Trockner.',
-  featTitle: 'Was es kann.',
-  f1: 'Waschmaschine und Trockner gleichzeitig', f1t: 'Beide laufen unabhängig, jede mit eigenem Timer.',
-  f2: 'Immer im Blick', f2t: 'Live Update auf Android 16, Live Activity auf dem iPhone.',
-  f3: 'Erinnert, ohne zu nerven', f3t: 'Gleich fertig, fertig – und ein Nachhaken, falls sie noch unten liegt.',
-  f4: 'Home Assistant', f4t: 'Waschmaschine und Trockner als Geräte – starten, abholen, automatisieren.',
-  f5: 'Hell und dunkel', f5t: 'Folgt deinem Handy, auf Deutsch und Englisch.',
-  f6: 'Privat', f6t: 'Kein Konto, keine Werbung, keine Tracker. Open Source.',
-  nfcTitle: 'Direkt an der Maschine starten.',
-  machine: 'Maschine', washer: 'Waschmaschine', dryer: 'Trockner',
-  program: 'Programm', p1: 'Programm 1', p2: 'Programm 2', pc: 'Eigene Zeit',
-  minutes: 'Minuten', name: 'Name (optional)', namePh: 'z. B. Kurz 30°',
-  write: 'Auf Sticker schreiben', copy: 'Link kopieren',
-  howAndroid: 'Android',
-  a1: 'Diese Seite in Chrome auf dem Handy öffnen.',
-  a2: '„Auf Sticker schreiben“ tippen und den Sticker an die Rückseite halten.',
-  a3: 'Auf die Maschine kleben. Handy dranhalten – der Timer läuft.',
-  noWebNfc: 'Kein Web NFC (z. B. Firefox)? Link kopieren und mit einer beliebigen NFC-App als URL-Eintrag schreiben.',
-  howIos: 'iPhone',
-  ios: 'iOS öffnet von Stickern nur Web-Links. Stattdessen die Kurzbefehle-App nutzen: Automation → NFC → Sticker scannen → Aktion „URLs öffnen“ mit dem Link oben.',
-  programHint: '„Programm 1/2“ sind die zwei Favoriten, die du in der App eingestellt hast.',
-  privacy: 'Datenschutz',
-  holdSticker: 'Sticker jetzt an die Rückseite halten …', written: 'Geschrieben – ab auf die Maschine damit.',
-  copied: 'Link kopiert.', noNfc: 'Dieser Browser kann keine Sticker beschreiben – Link kopieren und eine NFC-App nutzen.',
-  failed: 'Hat nicht geklappt: ', denied: 'NFC ist aus oder wurde nicht erlaubt.'
-};
-const EN = {
-  holdSticker: 'Hold the sticker to the back of your phone now …', written: 'Written – stick it on the machine.',
-  copied: 'Link copied.', noNfc: 'This browser can’t write stickers – copy the link and use an NFC app.',
-  failed: 'That didn’t work: ', denied: 'NFC is off or wasn’t allowed.'
-};
-
+const I18N = window.WASH_I18N;
 const nodes = [...document.querySelectorAll('[data-i18n]')];
 const original = new Map(nodes.map(n => [n, n.textContent]));
 const phNodes = [...document.querySelectorAll('[data-i18n-placeholder]')];
 const originalPh = new Map(phNodes.map(n => [n, n.placeholder]));
+const originalTitle = document.title;
+const select = document.getElementById('lang');
 let lang = 'en';
 
-function tr(key) { return (lang === 'de' ? DE : EN)[key] ?? EN[key] ?? key; }
+function tr(key) { return I18N[lang][key] ?? I18N.en[key] ?? key; }
 
 function setLang(next) {
   lang = next;
+  const texts = I18N[next];
   document.documentElement.lang = next;
-  for (const n of nodes) n.textContent = next === 'de' ? (DE[n.dataset.i18n] ?? original.get(n)) : original.get(n);
-  for (const n of phNodes) n.placeholder = next === 'de' ? (DE[n.dataset.i18nPlaceholder] ?? originalPh.get(n)) : originalPh.get(n);
-  for (const b of document.querySelectorAll('[data-set-lang]')) b.setAttribute('aria-pressed', String(b.dataset.setLang === next));
-  try { localStorage.setItem('wash.lang', next); } catch (e) {}
+  document.title = texts.title ?? originalTitle;
+  for (const n of nodes) n.textContent = texts[n.dataset.i18n] ?? original.get(n);
+  for (const n of phNodes) n.placeholder = texts[n.dataset.i18nPlaceholder] ?? originalPh.get(n);
+  for (const n of document.querySelectorAll('[data-shot]')) n.src = `img/screens/${next}/${n.dataset.shot}.webp`;
+  select.value = next;
 }
 
-document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+select.addEventListener('change', () => {
+  setLang(select.value);
+  try { localStorage.setItem('wash.lang', select.value); } catch (e) {}
+  const url = new URL(location.href);
+  if (select.value === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', select.value);
+  history.replaceState(null, '', url);
+});
+
+// Language: link (?lang=es) → earlier choice → languages of the browser → English.
 let saved = null;
 try { saved = localStorage.getItem('wash.lang'); } catch (e) {}
-setLang(saved || ((navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en'));
+const wanted = [new URLSearchParams(location.search).get('lang'), saved, ...(navigator.languages || [])];
+setLang(wanted.map(l => String(l || '').toLowerCase().split('-')[0]).find(l => Object.hasOwn(I18N, l)) || 'en');
 
 // ── NFC sticker ──────────────────────────────────────────────
 const form = document.getElementById('nfc-form');
@@ -252,7 +279,7 @@ const statusEl = document.getElementById('status');
 const customRow = form.querySelector('.custom');
 
 function link() {
-  // Bewusst %20 statt „+“ für Leerzeichen: iOS dekodiert „+“ nicht.
+  // %20 on purpose instead of “+” for spaces: iOS does not decode “+”.
   const d = new FormData(form);
   const q = [['machine', d.get('machine')]];
   if (d.get('program') === 'custom') {

@@ -1,4 +1,4 @@
-"""Binärsensor „läuft“ – praktisch für Automationen."""
+"""Binary sensor “running” – handy for automations."""
 
 from __future__ import annotations
 
@@ -35,6 +35,6 @@ class WashRunning(WashEntity, BinarySensorEntity):
 
     @property
     def icon(self) -> str:
-        """Waschmaschine bzw. Trockner – durchgestrichen, wenn aus."""
+        """Washer or dryer – crossed out when off."""
         base = "mdi:washing-machine" if self.machine == "wash" else "mdi:tumble-dryer"
         return base if self.is_on else f"{base}-off"

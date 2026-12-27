@@ -1,4 +1,4 @@
-"""Gemeinsame Basis: ein Gerät pro Maschine."""
+"""Shared base: one device per machine."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import Entity
 
-from .const import DOMAIN, MACHINE_NAMES
+from .const import DOMAIN
 from .data import MachineState, WashData
 
 
@@ -23,9 +23,9 @@ class WashEntity(Entity):
         self._attr_translation_key = key
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"{entry.entry_id}_{machine}")},
-            name=MACHINE_NAMES[machine],
+            translation_key=machine,
             manufacturer="wa:sh",
-            model="Wäsche-Timer",
+            model="Laundry timer",
             suggested_area=entry.title,
         )
 

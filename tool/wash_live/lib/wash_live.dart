@@ -3,20 +3,20 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Native „läuft“-Anzeige für wa:sh.
+/// Native “running” display for wa:sh.
 ///
-/// * Android: Vordergrund-Dienst mit Balken, Countdown und zwei Buttons;
-///   auf Android 16 als Live Update mit Chip in der Statusleiste.
-/// * iOS: Live Activity auf dem Sperrbildschirm und in der Dynamic Island
-///   (ab iOS 16.2, braucht die Widget-Erweiterung – siehe README).
+/// * Android: foreground service with bar, countdown and two buttons;
+///   on Android 16 as a Live Update with a chip in the status bar.
+/// * iOS: Live Activity on the lock screen and in the Dynamic Island
+///   (from iOS 16.2, needs the widget extension – see docs/DEVELOPMENT.md).
 class WashLive {
   WashLive._();
 
   static const _channel = MethodChannel('wash/live');
   static bool get _supported => !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-  /// Tipp auf die Anzeige oder einen ihrer Buttons.
-  /// [action] ist `null`, `'finish'` oder `'overview'`.
+  /// Tap on the display or one of its buttons.
+  /// [action] is `null`, `'finish'` or `'overview'`.
   static void Function(String machine, String? action)? onOpen;
 
   static void init() {
@@ -26,7 +26,7 @@ class WashLive {
     });
   }
 
-  /// Falls die App über die Anzeige gestartet wurde: jetzt weiterleiten.
+  /// If the app was launched from the display: pass it on now.
   static Future<void> consumeLaunch() async {
     if (!_supported) return;
     try {
@@ -66,8 +66,8 @@ class WashLive {
     }
   }
 
-  /// Stand einer Maschine fürs Widget auf dem Startbildschirm (Android).
-  /// [state]: `idle`, `running` oder `finished`.
+  /// State of a machine for the home screen widget (Android).
+  /// [state]: `idle`, `running` or `finished`.
   static Future<void> updateWidget({
     required String machine,
     required String state,
@@ -89,18 +89,18 @@ class WashLive {
     }
   }
 
-  /// Öffnet die Benachrichtigungs-Einstellungen der App im System.
+  /// Opens the app's notification settings in the system.
   static Future<void> openNotificationSettings() async {
     if (!_supported) return;
     try {
       await _channel.invokeMethod<void>('openNotificationSettings');
     } on PlatformException catch (e) {
-      debugPrint('Einstellungen nicht geöffnet: $e');
+      debugPrint('Settings not opened: $e');
     }
   }
 
-  /// `wash://start?machine=wash&program=1` (oder `&minutes=90&name=…`) –
-  /// Link bzw. NFC-Sticker an der Maschine.
+  /// `wash://start?machine=wash&program=1` (or `&minutes=90&name=…`) –
+  /// link or NFC sticker at the machine.
   static void Function(String machine, {int? program, int? minutes, String? name})? onStartLink;
 
   static void _dispatch(Object? data) {

@@ -43,6 +43,14 @@
       "paired": "## ✓ Paired\n\nThe phone now reports to **{name}**."
     }
   },
+  "device": {
+    "wash": {
+      "name": "Washer"
+    },
+    "dry": {
+      "name": "Dryer"
+    }
+  },
   "entity": {
     "binary_sensor": {
       "running": {

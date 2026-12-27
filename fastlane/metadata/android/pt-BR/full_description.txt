@@ -1,0 +1,18 @@
+A máquina fica no subsolo ou na lavanderia do prédio, e logo você esquece dela. O wa:sh liga o timer, avisa a tempo e diz quando buscar a roupa.
+
+<b>Simples assim</b>
+1. Iniciar: escolha a máquina e um programa favorito, ou defina outro tempo
+2. Fique tranquilo: tempo restante e progresso sempre à vista, aviso 10 minutos antes do fim
+3. Buscar a roupa: uma notificação assim que terminar e um empurrãozinho se ela ainda estiver lá
+
+<b>E mais</b>
+• Lavadora e secadora funcionam separadas, até ao mesmo tempo
+• Aviso fixo com contagem regressiva e barra de progresso, Live Update no Android 16
+• Widget para a tela inicial com as duas máquinas
+• Início com um adesivo NFC na própria máquina
+• Notificações por máquina, cada tipo ajustável
+• Início rápido pelo ícone do app
+• Opcional: integração com o Home Assistant
+• Sem anúncios, sem conta, sem rastreadores
+
+Em português, inglês, alemão, espanhol, francês, italiano, holandês e polonês.

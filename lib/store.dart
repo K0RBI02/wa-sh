@@ -10,8 +10,8 @@ import 'models.dart';
 import 'notifications.dart';
 import 'l10n.dart';
 
-/// Hält Programme und laufende Durchgänge. Waschmaschine und Trockner haben
-/// je einen eigenen Slot und laufen völlig unabhängig voneinander.
+/// Holds programs and running loads. Washer and dryer each have their own
+/// slot and run completely independently of each other.
 class WashStore extends ChangeNotifier {
   WashStore._(this._prefs);
 
@@ -25,8 +25,8 @@ class WashStore extends ChangeNotifier {
   };
   final Map<Machine, Run> _runs = {};
 
-  /// Wann sich der Stand je Maschine zuletzt geändert hat – für den Abgleich
-  /// mit Home Assistant (neuere Änderung gewinnt).
+  /// When each machine's state last changed – for syncing with
+  /// Home Assistant (the more recent change wins).
   final Map<Machine, DateTime> _changed = {};
   Timer? _ticker;
   final Set<Machine> _doneReported = {};
@@ -40,7 +40,7 @@ class WashStore extends ChangeNotifier {
       s._reportFinished();
       s.notifyListeners();
     });
-    // Home Assistant: eigenen Stand melden, Stand aus HA übernehmen.
+    // Home Assistant: report our own state, apply the state from HA.
     final ha = HomeAssistant.instance
       ..onRemote = s.applyRemote
       ..programsProvider = s._programsJson;
@@ -53,7 +53,7 @@ class WashStore extends ChangeNotifier {
     for (final m in Machine.values) {
       s._widget(m);
     }
-    // Native „läuft“-Anzeige nach einem Neustart wieder herstellen.
+    // Restore the native “running” display after a restart.
     for (final r in s._runs.values) {
       if (!r.isDone(DateTime.now())) _showLive(r);
     }
@@ -88,7 +88,7 @@ class WashStore extends ChangeNotifier {
         }
       }
     } catch (e) {
-      debugPrint('Gespeicherte Daten unlesbar, starte frisch: $e');
+      debugPrint('Stored data unreadable, starting fresh: $e');
     }
   }
 
@@ -101,7 +101,7 @@ class WashStore extends ChangeNotifier {
     await _prefs.setString(_kChanged, jsonEncode({for (final e in _changed.entries) e.key.name: e.value.toIso8601String()}));
   }
 
-  // ── Programme ────────────────────────────────────────────
+  // ── Programs ─────────────────────────────────────────────
 
   List<Program> programs(Machine m) => List.unmodifiable(_programs[m]!);
 
@@ -114,7 +114,7 @@ class WashStore extends ChangeNotifier {
 
   Timer? _syncTimer;
 
-  /// Programme erst an HA melden, wenn das Tippen vorbei ist.
+  /// Report programs to HA only once typing has stopped.
   void _syncSoon() {
     _syncTimer?.cancel();
     _syncTimer = Timer(const Duration(seconds: 2), HomeAssistant.instance.sync);
@@ -124,10 +124,10 @@ class WashStore extends ChangeNotifier {
         for (final m in Machine.values) m.name: _programs[m]!.map((p) => p.toJson()).toList(),
       };
 
-  /// Ohne gespeicherten Zeitpunkt (ältere Version): Start des Laufs bzw. „lange her“.
+  /// Without a stored timestamp (older version): start of the run or “long ago”.
   DateTime _changedAt(Machine m) => _changed[m] ?? _runs[m]?.start ?? DateTime(2000);
 
-  // ── Durchgänge ───────────────────────────────────────────
+  // ── Runs ─────────────────────────────────────────────────
 
   Run? run(Machine m) => _runs[m];
   bool get anyRunning => _runs.isNotEmpty;
@@ -148,7 +148,7 @@ class WashStore extends ChangeNotifier {
     return run;
   }
 
-  /// Schon früher fertig (z. B. Maschine war schneller).
+  /// Done earlier than planned (e.g. the machine was faster).
   Future<void> finishNow(Machine m) async {
     final r = _runs[m];
     if (r == null) return;
@@ -165,15 +165,15 @@ class WashStore extends ChangeNotifier {
     await _save();
     _doneReported.add(m);
     HomeAssistant.instance.report(m, _runs[m], changed: now);
-    // Plant nur noch das „noch nicht abgeholt?“ in 15 Minuten.
+    // Now only schedules “not collected yet?” in 15 minutes.
     await Notifier.instance.scheduleRun(_runs[m]!);
     await WashLive.stop(m.name);
   }
 
-  /// Timer abbrechen (falsch gestartet).
+  /// Cancel the timer (started by mistake).
   Future<void> stop(Machine m) => _clear(m);
 
-  /// Wäsche abgeholt – Slot wieder frei.
+  /// Laundry collected – the slot is free again.
   Future<void> collect(Machine m) => _clear(m);
 
   Future<void> snooze(Machine m) => Notifier.instance.snooze(m, const Duration(minutes: 5));
@@ -190,7 +190,7 @@ class WashStore extends ChangeNotifier {
     await WashLive.stop(m.name);
   }
 
-  /// Zeit abgelaufen, während die App offen ist → HA „finished“ melden.
+  /// Time ran out while the app is open → report “finished” to HA.
   void _reportFinished() {
     final now = DateTime.now();
     for (final r in _runs.values) {
@@ -200,13 +200,13 @@ class WashStore extends ChangeNotifier {
     }
   }
 
-  /// Stand aus Home Assistant übernehmen – nur wenn er neuer ist als der eigene
-  /// (dort gestartet, abgeholt oder „Schon fertig“). Wird nicht zurückgemeldet.
+  /// Apply the state from Home Assistant – only if it is newer than ours
+  /// (started, collected or “already done” there). Not reported back.
   Future<void> applyRemote(List<RemoteState> states) async {
     for (final r in states) {
       final m = r.machine;
       final local = _changed[m];
-      // 1 s Spielraum für Uhren, die nicht ganz gleich gehen.
+      // 1 s of leeway for clocks that aren't perfectly in sync.
       if (local != null && !r.changed.isAfter(local.add(const Duration(seconds: 1)))) continue;
       final current = _runs[m];
       if (r.state == 'idle') {
@@ -244,7 +244,7 @@ class WashStore extends ChangeNotifier {
     }
   }
 
-  /// Widget auf dem Startbildschirm (Android) auf den Stand bringen.
+  /// Bring the home screen widget (Android) up to date.
   void _widget(Machine m) {
     final r = _runs[m];
     WashLive.updateWidget(
@@ -272,7 +272,7 @@ class WashStore extends ChangeNotifier {
   }
 }
 
-/// Macht den Store im Widget-Baum verfügbar und baut bei Änderungen neu.
+/// Makes the store available in the widget tree and rebuilds on changes.
 class StoreScope extends InheritedNotifier<WashStore> {
   const StoreScope({super.key, required WashStore store, required super.child}) : super(notifier: store);
 

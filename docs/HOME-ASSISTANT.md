@@ -5,7 +5,9 @@ The app reports straight to Home Assistant – no relay server, no token.
 
 ## Install
 
-**Via HACS:** HACS → ⋮ → *Custom repositories* →
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=K0RBI02&repository=wa-sh&category=integration)
+
+**Via HACS:** use the button above, or HACS → ⋮ → *Custom repositories* →
 `https://github.com/K0RBI02/wa-sh`, type *Integration* → download **wa:sh** →
 restart Home Assistant.
 
@@ -26,7 +28,7 @@ bug reports.
 
 ## What shows up in Home Assistant
 
-Two devices – **Washer** (*Waschmaschine*) and **Dryer** (*Trockner*) – each with:
+Two devices – **Washer** and **Dryer**, named in the language of your Home Assistant – each with:
 
 | Entity | Content |
 |---|---|

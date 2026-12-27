@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer wa:sh – 1/3",
+        "description": "Relie l’application wa:sh à Home Assistant. Vous recevrez ensuite un code d’association pour l’application.",
+        "data": {
+          "name": "Nom"
+        },
+        "data_description": {
+          "name": "Utilisé comme pièce et comme titre, p. ex. « Buanderie »."
+        }
+      },
+      "expired": {
+        "title": "Code expiré",
+        "description": "Aucun téléphone associé en 10 minutes. **Valider** crée un nouveau code."
+      },
+      "pair": {
+        "title": "Configurer wa:sh – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Saisissez ce code dans l’application wa:sh :\n\n# {code}\n\n**Application :** Menu → Mes programmes → Home Assistant → saisissez l’adresse et le code, touchez **Associer**.\n\nCette fenêtre attend et continue d’elle-même dès que le téléphone est associé. Le code est valable {minutes} minutes."
+    },
+    "create_entry": {
+      "default": "## ✓ Associé – 3/3\n\nLe téléphone informe désormais **{name}**. Le lave-linge et le sèche-linge apparaissent comme appareils distincts.\n\nPour associer un autre téléphone, utilisez **Configurer** sur l’entrée."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Code expiré",
+        "description": "Aucun téléphone associé en 10 minutes. **Valider** crée un nouveau code."
+      },
+      "pair": {
+        "title": "Associer un autre téléphone"
+      }
+    },
+    "progress": {
+      "pair": "Saisissez ce code dans l’application wa:sh :\n\n# {code}\n\n**Application :** Menu → Mes programmes → Home Assistant → saisissez l’adresse et le code, touchez **Associer**.\n\nCette fenêtre attend et continue d’elle-même dès que le téléphone est associé. Le code est valable {minutes} minutes."
+    },
+    "abort": {
+      "paired": "## ✓ Associé\n\nLe téléphone informe désormais **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Lave-linge"
+    },
+    "dry": {
+      "name": "Sèche-linge"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "En marche"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "État",
+        "state": {
+          "idle": "Libre",
+          "running": "En marche",
+          "finished": "Terminé"
+        }
+      },
+      "finish": {
+        "name": "Fin à"
+      },
+      "remaining": {
+        "name": "Temps restant"
+      },
+      "progress": {
+        "name": "Progression"
+      },
+      "program": {
+        "name": "Programme"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Programme à lancer"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Démarrer"
+      },
+      "collect": {
+        "name": "Récupéré"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Démarrer",
+      "description": "Démarre le minuteur d’une machine ; l’application le reprend à sa prochaine ouverture.",
+      "fields": {
+        "machine": {
+          "name": "Machine",
+          "description": "Lave-linge ou sèche-linge."
+        },
+        "program": {
+          "name": "Programme",
+          "description": "Nom ou numéro (1/2) d’un programme de l’application. Vide : celui sélectionné."
+        },
+        "minutes": {
+          "name": "Minutes",
+          "description": "Durée personnalisée au lieu d’un programme."
+        },
+        "config_entry_id": {
+          "name": "Entrée",
+          "description": "Nécessaire uniquement avec plusieurs buanderies."
+        }
+      }
+    },
+    "collect": {
+      "name": "Récupéré",
+      "description": "Linge récupéré ou minuteur annulé : la machine est de nouveau libre.",
+      "fields": {
+        "machine": {
+          "name": "Machine",
+          "description": "Lave-linge ou sèche-linge."
+        },
+        "config_entry_id": {
+          "name": "Entrée",
+          "description": "Nécessaire uniquement avec plusieurs buanderies."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Lave-linge",
+        "dry": "Sèche-linge"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "wa:sh n’est pas configuré."
+    },
+    "unknown_program": {
+      "message": "Programme introuvable. Ouvrez d’abord l’application pour qu’elle envoie ses programmes."
+    }
+  }
+}

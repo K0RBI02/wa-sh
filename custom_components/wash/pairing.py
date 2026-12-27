@@ -1,10 +1,10 @@
-"""Kopplung App ↔ Home Assistant über einen kurzlebigen Code.
+"""Pairing app ↔ Home Assistant with a short-lived code.
 
-Ablauf: Beim Einrichten (oder später über „Konfigurieren“) zeigt HA einen
-Code wie ``K7Q-2M9`` und wartet. Die App schickt ihn zusammen mit der
-HA-Adresse an ``/api/wash/pair``; HA meldet dem wartenden Dialog „gekoppelt“
-und gibt der App die Webhook-Daten zurück.
-Codes gelten 10 Minuten, nur einmal, und Fehlversuche sind begrenzt.
+How it works: during setup (or later via “Configure”) HA shows a code like
+``K7Q-2M9`` and waits. The app sends it together with the HA address to
+``/api/wash/pair``; HA tells the waiting dialog “paired” and returns the
+webhook data to the app.
+Codes are valid for 10 minutes, single-use, and failed attempts are limited.
 """
 
 from __future__ import annotations
@@ -31,13 +31,13 @@ from .const import (
 )
 
 _DATA_KEY = f"{DOMAIN}_pairing"
-# So lange wartet die App-Anfrage, bis der Eintrag in HA bereit ist.
+# How long the app's request waits until the entry in HA is ready.
 _READY_TIMEOUT = 10
 
 
 @dataclass
 class PendingPair:
-    """Ein angezeigter Code, auf den ein Dialog wartet."""
+    """A displayed code that a dialog is waiting for."""
 
     webhook_id: str
     title: str
@@ -58,7 +58,7 @@ def _state(hass: HomeAssistant) -> _Pairing:
 
 
 def normalize(code: str) -> str:
-    """„k7q 2m9“ → „K7Q2M9“."""
+    """“k7q 2m9” → “K7Q2M9”."""
     return "".join(ch for ch in code.upper() if ch.isalnum())
 
 
@@ -68,8 +68,8 @@ def pretty(code: str) -> str:
 
 @callback
 def async_register_view(hass: HomeAssistant) -> None:
-    """Endpunkt einmalig anmelden – auch schon während der ersten Einrichtung,
-    wenn die Integration selbst noch nicht geladen ist."""
+    """Register the endpoint once – already during the very first setup,
+    when the integration itself isn't loaded yet."""
     state = _state(hass)
     if not state.view:
         hass.http.register_view(WashPairView())
@@ -80,7 +80,7 @@ def async_register_view(hass: HomeAssistant) -> None:
 def async_new_code(
     hass: HomeAssistant, webhook_id: str, title: str, cloudhook_url: str | None
 ) -> tuple[str, PendingPair]:
-    """Neuen Code erzeugen; ältere Codes derselben Kopplung verfallen."""
+    """Create a new code; older codes of the same pairing expire."""
     async_register_view(hass)
     state = _state(hass)
     state.codes = {c: p for c, p in state.codes.items() if p.webhook_id != webhook_id}
@@ -92,14 +92,14 @@ def async_new_code(
 
 @callback
 def async_discard(hass: HomeAssistant, pending: PendingPair) -> None:
-    """Code zurückziehen (Dialog abgebrochen oder abgelaufen)."""
+    """Withdraw a code (dialog cancelled or expired)."""
     state = _state(hass)
     state.codes = {c: p for c, p in state.codes.items() if p is not pending}
 
 
 @callback
 def async_redeem(hass: HomeAssistant, code: str) -> PendingPair | None:
-    """Code einlösen, oder None wenn ungültig/abgelaufen."""
+    """Redeem a code, or None if invalid/expired."""
     state = _state(hass)
     now = dt_util.utcnow()
     state.codes = {c: p for c, p in state.codes.items() if p.expires > now}
@@ -128,7 +128,7 @@ def _entry_ready(hass: HomeAssistant, webhook_id: str) -> bool:
 
 
 class WashPairView(HomeAssistantView):
-    """``POST /api/wash/pair`` – ohne Anmeldung, geschützt durch den Code."""
+    """``POST /api/wash/pair`` – no login, protected by the code."""
 
     url = "/api/wash/pair"
     name = "api:wash:pair"
@@ -139,23 +139,23 @@ class WashPairView(HomeAssistantView):
         remote = request.remote or "?"
 
         if _too_many_fails(hass, remote):
-            return self.json_message("Zu viele Versuche – bitte später erneut.", HTTPStatus.TOO_MANY_REQUESTS)
+            return self.json_message("Too many attempts – please try again later.", HTTPStatus.TOO_MANY_REQUESTS)
 
         try:
             body = await request.json()
             code = str(body["code"])
         except (ValueError, KeyError, TypeError):
-            return self.json_message("Ungültige Anfrage.", HTTPStatus.BAD_REQUEST)
+            return self.json_message("Invalid request.", HTTPStatus.BAD_REQUEST)
 
         pending = async_redeem(hass, code)
         if pending is None:
             _note_fail(hass, remote)
-            return self.json_message("Code ungültig oder abgelaufen.", HTTPStatus.NOT_FOUND)
+            return self.json_message("Code invalid or expired.", HTTPStatus.NOT_FOUND)
 
-        # Wartenden Dialog weiterschalten …
+        # Move the waiting dialog on …
         pending.paired.set()
-        # … und kurz warten, bis der Eintrag läuft – dann kommt die erste
-        # Meldung der App gleich richtig an.
+        # … and wait briefly until the entry is up – then the app's first
+        # report arrives properly right away.
         for _ in range(_READY_TIMEOUT * 10):
             if _entry_ready(hass, pending.webhook_id):
                 break

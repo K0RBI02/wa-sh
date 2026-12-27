@@ -12,10 +12,10 @@ import '../widgets/doodles.dart';
 import 'machine_flow.dart';
 import '../l10n.dart';
 
-/// Dieser Screen ist eine Pastell-Insel: immer die hellen Farben, auch im Dunkelmodus.
+/// This screen is a pastel island: always the light colours, even in dark mode.
 const c = Pal.day;
 
-/// Schritt 1: Maschine und Programm wählen (oder eigene Zeit).
+/// Step 1: pick machine and program (or a custom time).
 class StartScreen extends StatefulWidget {
   const StartScreen({super.key, required this.machine});
 
@@ -60,7 +60,7 @@ class _StartScreenState extends State<StartScreen> {
         _idle?.cancel();
       });
 
-  /// Kleines Klick-Gefühl bei jeder Auswahl.
+  /// A small click feel on every selection.
   void _tick(VoidCallback fn) {
     HapticFeedback.selectionClick();
     setState(fn);
@@ -87,7 +87,7 @@ class _StartScreenState extends State<StartScreen> {
     if (running != null) {
       final ok = await showDialog<bool>(
         context: context,
-        // Dialog folgt dem System (hell/dunkel), nicht der Pastell-Insel.
+        // The dialog follows the system (light/dark), not the pastel island.
         builder: (dc) => AlertDialog(
           backgroundColor: C.white,
           title: Text(t.alreadyRunning(_machine), style: font(size: 20, weight: FontWeight.w600, color: C.ink)),
@@ -124,7 +124,7 @@ class _StartScreenState extends State<StartScreen> {
             children: [
               const StepBar(active: 0),
               const SizedBox(height: 32),
-              Text(t.startTitle, style: display(58, c.ink)),
+              Headline(t.startTitle),
               Expanded(
                 child: Center(
                   child: FittedBox(
@@ -162,7 +162,9 @@ class _StartScreenState extends State<StartScreen> {
                 children: [
                   PillButton(label: t.startTimer, onTap: _start),
                   const SizedBox(width: 16),
-                  SideLink(question: t.changedMind, action: t.back, onTap: () => Navigator.of(context).maybePop()),
+                  Flexible(
+                    child: SideLink(question: t.changedMind, action: t.back, onTap: () => Navigator.of(context).maybePop()),
+                  ),
                 ],
               ),
             ],
@@ -173,7 +175,7 @@ class _StartScreenState extends State<StartScreen> {
   }
 }
 
-/// Waschmaschine / Trockner – die Auswahl nimmt 75 % ein.
+/// Washer / dryer – the selected one takes up 75 %.
 class _MachineToggle extends StatelessWidget {
   const _MachineToggle({required this.selected, required this.onPick});
 
@@ -235,8 +237,8 @@ class _MachineToggle extends StatelessWidget {
   }
 }
 
-/// Zwei gespeicherte Programme + „Eigene“. Auswahl = 50 %, beim Zeit-Eingeben
-/// geht „Eigene“ kurz über die ganze Breite.
+/// Two saved programs + “Custom”. Selected = 50 %; while entering a time,
+/// “Custom” briefly takes the full width.
 class _ProgramRow extends StatelessWidget {
   const _ProgramRow({
     required this.programs,
@@ -363,7 +365,7 @@ class _ProgramLabel extends StatelessWidget {
       selected: bold,
       label: '$title, $sub',
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

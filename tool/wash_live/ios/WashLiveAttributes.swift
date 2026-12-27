@@ -1,6 +1,6 @@
-// Diese Datei existiert zweimal: im Plugin (startet die Live Activity) und in
-// der Widget-Erweiterung (zeichnet sie). Beide Kopien müssen identisch sein –
-// iOS ordnet die Activity über den Namen „WashLiveAttributes“ zu.
+// This file exists twice: in the plugin (starts the Live Activity) and in
+// the widget extension (draws it). Both copies must be identical –
+// iOS matches the activity by the name “WashLiveAttributes”.
 
 #if canImport(ActivityKit)
 import ActivityKit
@@ -22,7 +22,7 @@ public struct WashLiveAttributes: ActivityAttributes {
         }
     }
 
-    /// "wash" oder "dry"
+    /// "wash" or "dry"
     public var machine: String
 
     public init(machine: String) {

@@ -7,12 +7,12 @@ import 'package:timezone/timezone.dart' as tz;
 import 'l10n.dart';
 import 'models.dart';
 
-/// Plant die Erinnerungen für Waschmaschine und Trockner – unabhängig
-/// voneinander, damit beide gleichzeitig laufen können.
+/// Schedules the reminders for washer and dryer – independently of each
+/// other, so both can run at the same time.
 ///
-/// IDs pro Maschine: base + 0 = „gleich fertig“, base + 1 = „fertig“,
-/// base + 2 = „nochmal erinnern“, base + 4 = „noch nicht abgeholt?“.
-/// (base + 3 gehört der nativen „läuft“-Anzeige aus dem Plugin wash_live.)
+/// IDs per machine: base + 0 = “almost done”, base + 1 = “done”,
+/// base + 2 = “remind me again”, base + 4 = “not collected yet?”.
+/// (base + 3 belongs to the native “running” display from the wash_live plugin.)
 class Notifier {
   Notifier._();
   static final Notifier instance = Notifier._();
@@ -20,22 +20,22 @@ class Notifier {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
-  /// Wird aufgerufen, wenn jemand auf eine Benachrichtigung oder einen ihrer
-  /// Buttons tippt. [action] ist `null` (Tipp auf die Nachricht selbst),
-  /// [actionFinish] oder [actionOverview].
+  /// Called when someone taps a notification or one of its buttons.
+  /// [action] is `null` (tap on the message itself),
+  /// [actionFinish] or [actionOverview].
   void Function(Machine machine, String? action)? onOpen;
 
   static const actionFinish = 'finish';
   static const actionOverview = 'overview';
 
-  /// Benachrichtigungs-Kategorien. In den Android-Einstellungen erscheinen sie
-  /// nach Maschine gruppiert, jede einzeln abschalt- und einstellbar:
+  /// Notification categories. The Android settings show them grouped by
+  /// machine, and each can be switched off or adjusted on its own:
   ///
-  /// Waschmaschine / Trockner
-  ///   · Läuft gerade       (still, dauerhaft – kommt aus dem Plugin wash_live)
-  ///   · Gleich fertig      (10 Min. vorher)
-  ///   · Fertig             (wichtig, mit Ton)
-  ///   · Nachhaken          („nochmal erinnern“, „noch nicht abgeholt?“)
+  /// Washer / Dryer
+  ///   · Running            (silent, persistent – comes from the wash_live plugin)
+  ///   · Almost done        (10 minutes before)
+  ///   · Done               (important, with sound)
+  ///   · Nudges             (“remind me again”, “not collected yet?”)
   static Map<_Kind, (String, String, Importance)> get _kinds => {
         _Kind.soon: (t.chSoon, t.chSoonDesc, Importance.defaultImportance),
         _Kind.done: (t.chDone, t.chDoneDesc, Importance.high),
@@ -44,11 +44,11 @@ class Notifier {
 
   static String _channelId(Machine m, _Kind k) => '${m.name}_${k.name}';
 
-  /// Alte Kanäle aus Version 0.1/0.2 – werden beim Start entfernt.
+  /// Old channels from version 0.1/0.2 – removed at launch.
   static const _legacyChannels = ['wash_reminders', 'wash_live'];
 
-  /// Legt die Kanäle an – und benennt sie nach einem Sprachwechsel um
-  /// (Android übernimmt neue Namen für bestehende Kanäle).
+  /// Creates the channels – and renames them after a language change
+  /// (Android picks up new names for existing channels).
   Future<void> refreshChannels() => _createChannels();
 
   Future<void> _createChannels() async {
@@ -62,7 +62,7 @@ class Notifier {
           description: t.groupDesc(m),
         ),
       );
-      // „Läuft gerade“ legt das Plugin an – hier nur vorab, damit die Liste vollständig ist.
+      // The plugin creates “Running” – done here up front so the list is complete.
       await android.createNotificationChannel(AndroidNotificationChannel(
         '${m.name}_running',
         t.chRunning,
@@ -106,10 +106,10 @@ class Notifier {
         visibility: NotificationVisibility.public,
       ),
       iOS: DarwinNotificationDetails(
-        // In der Mitteilungszentrale nach Maschine gestapelt.
+        // Stacked per machine in Notification Center.
         threadIdentifier: m.name,
-        // „Fertig“ darf durch einen Fokus durch (braucht die Fähigkeit
-        // „Time Sensitive Notifications“ im Xcode-Projekt, sonst normal).
+        // “Done” may break through a Focus (needs the capability “Time
+        // Sensitive Notifications” in the Xcode project, otherwise normal).
         interruptionLevel: k == _Kind.done ? InterruptionLevel.timeSensitive : InterruptionLevel.active,
       ),
     );
@@ -141,7 +141,7 @@ class Notifier {
   String? _pendingLaunchPayload;
   String? _pendingLaunchAction;
 
-  /// Falls die App über eine Benachrichtigung gestartet wurde: jetzt öffnen.
+  /// If the app was launched from a notification: open it now.
   void consumeLaunch() {
     final p = _pendingLaunchPayload;
     final a = _pendingLaunchAction;
@@ -161,7 +161,7 @@ class Notifier {
     onOpen?.call(m, (action == null || action.isEmpty) ? null : action);
   }
 
-  /// Fragt beim ersten Start einer Ladung nach den nötigen Rechten.
+  /// Asks for the required permissions when the first load is started.
   Future<void> requestPermissions() async {
     if (!_ready) return;
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
@@ -196,7 +196,7 @@ class Notifier {
         _Kind.done,
       );
     }
-    // Nachhaken, falls 15 Minuten nach „fertig“ noch nichts abgeholt wurde.
+    // Nudge if nothing has been collected 15 minutes after “done”.
     final nudge = run.end.add(const Duration(minutes: 15));
     if (nudge.isAfter(now)) {
       await _at(
@@ -230,8 +230,8 @@ class Notifier {
   }
 
   Future<void> _at(int id, DateTime when, String title, String body, Machine machine, _Kind kind) async {
-    // Einmalige Erinnerungen brauchen nur den absoluten Zeitpunkt – in UTC
-    // geplant, ist die Zeitzone des Geräts egal.
+    // One-off reminders only need the absolute point in time – scheduled
+    // in UTC, the device's time zone doesn't matter.
     final at = tz.TZDateTime.from(when.toUtc(), tz.UTC);
     try {
       await _plugin.zonedSchedule(
@@ -244,8 +244,8 @@ class Notifier {
         payload: machine.name,
       );
     } catch (e) {
-      // Ohne Recht auf exakte Wecker: ungenau, aber trotzdem erinnern.
-      debugPrint('Exakter Wecker nicht erlaubt, plane ungenau: $e');
+      // Without the exact alarm permission: less precise, but still remind.
+      debugPrint('Exact alarm not allowed, scheduling inexactly: $e');
       await _plugin.zonedSchedule(
         id: id,
         title: title,

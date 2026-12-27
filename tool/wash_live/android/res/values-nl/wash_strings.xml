@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “Running” notification -->
+    <string name="wash_live_washer">Wasmachine</string>
+    <string name="wash_live_dryer">Droger</string>
+    <string name="wash_live_running">Draait nu</string>
+    <string name="wash_live_running_desc">Vaste melding met resterende tijd en voortgang.</string>
+    <string name="wash_live_done_at">Klaar om %1$s · %2$s</string>
+    <string name="wash_live_minutes">%1$d min</string>
+    <string name="wash_live_already_done">Al klaar</string>
+    <string name="wash_live_overview">Overzicht</string>
+
+    <!-- Home screen widget -->
+    <string name="wash_widget_description">Wasmachine en droger in één oogopslag</string>
+    <string name="wash_widget_wash">Wassen</string>
+    <string name="wash_widget_dry">Drogen</string>
+    <string name="wash_widget_done_at">klaar %1$s</string>
+    <string name="wash_widget_done">Klaar!</string>
+    <string name="wash_widget_collect">Haal je was op</string>
+    <string name="wash_widget_free">vrij</string>
+    <string name="wash_widget_tap">Tik: programma 1 starten</string>
+</resources>

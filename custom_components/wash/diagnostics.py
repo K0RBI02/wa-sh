@@ -1,4 +1,4 @@
-"""Diagnosedaten (Eintrag → ⋮ → Diagnose herunterladen) – ohne Geheimnisse."""
+"""Diagnostics (entry → ⋮ → Download diagnostics) – without secrets."""
 
 from __future__ import annotations
 

@@ -12,7 +12,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../l10n.dart';
 
-/// „Meine Programme“ als Bottom Sheet – zwei Favoriten pro Maschine.
+/// “My programs” as a bottom sheet – two favourites per machine.
 Future<void> showProgramsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -22,7 +22,7 @@ Future<void> showProgramsSheet(BuildContext context) {
     backgroundColor: C.white,
     barrierColor: C.dark ? Colors.black.withAlpha(150) : C.ink.withAlpha(115),
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
-    // Auf- und Zugehen gleich schnell.
+    // Opens and closes at the same speed.
     sheetAnimationStyle: AnimationStyle(
       duration: const Duration(milliseconds: 260),
       reverseDuration: const Duration(milliseconds: 260),
@@ -31,8 +31,8 @@ Future<void> showProgramsSheet(BuildContext context) {
   );
 }
 
-/// „Meine Programme“: fest 75 % hoch. Kopf mit Schließen und „Speichern“
-/// bleiben stehen, nur der Inhalt dazwischen scrollt.
+/// “My programs”: fixed at 75 % height. The header with close and “Save”
+/// stay in place, only the content in between scrolls.
 class _ProgramsSheet extends StatelessWidget {
   const _ProgramsSheet();
 
@@ -40,7 +40,7 @@ class _ProgramsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     final insets = mq.viewInsets.bottom;
-    // Mit Tastatur rutscht das Popup nach oben und wird nur so hoch wie Platz ist.
+    // With the keyboard open the sheet moves up and only takes the space available.
     final height = math.min(mq.size.height * 0.75, mq.size.height - insets - mq.padding.top - 24);
     return Padding(
       padding: EdgeInsets.only(bottom: insets),
@@ -49,7 +49,7 @@ class _ProgramsSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Fester Kopf
+          // Fixed header
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
             child: Row(
@@ -79,12 +79,12 @@ class _ProgramsSheet extends StatelessWidget {
           Expanded(
             child: Stack(
               children: [
-                // Scrollender Inhalt – unten Platz für den schwebenden Knopf
+                // Scrolling content – leaves room at the bottom for the floating button
                 ListView(
                   padding: const EdgeInsets.fromLTRB(24, 8, 24, 112),
                   children: const [_ProgramsList()],
                 ),
-                // Schwebendes „Speichern“ mit sanftem Übergang nach oben
+                // Floating “Save” with a soft fade towards the top
                 Positioned(
                   left: 0,
                   right: 0,
@@ -130,7 +130,7 @@ class _ProgramsList extends StatelessWidget {
               decoration: BoxDecoration(color: C.machine(m), shape: BoxShape.circle),
             ),
             const SizedBox(width: 10),
-            Text(m.label, style: font(size: 18, weight: FontWeight.w600)),
+            Flexible(child: Text(m.label, style: font(size: 18, weight: FontWeight.w600))),
           ]),
           const SizedBox(height: 10),
           for (var i = 0; i < 2; i++) ...[
@@ -199,7 +199,7 @@ class _ProgramCardState extends State<_ProgramCard> {
                 counterText: '',
                 isDense: true,
                 contentPadding: const EdgeInsets.only(top: 6, bottom: 6),
-                // Ohne Linie – die Karte reicht als Rahmen.
+                // No line – the card is frame enough.
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -212,7 +212,7 @@ class _ProgramCardState extends State<_ProgramCard> {
             label: t.programMinus(n),
             onTap: () => _save(p.copyWith(minutes: (p.minutes - 5).clamp(10, 300))),
             background: C.machine(widget.machine),
-            // Auf Pastell immer dunkel – auch im Dunkelmodus.
+            // Always dark on pastel – even in dark mode.
             foreground: Pal.day.ink,
             size: 44,
           ),
@@ -233,7 +233,7 @@ class _ProgramCardState extends State<_ProgramCard> {
   }
 }
 
-/// Home Assistant: Adresse + Kopplungscode aus der wa:sh-Integration.
+/// Home Assistant: address + pairing code from the wa:sh integration.
 class _HomeAssistantCard extends StatefulWidget {
   const _HomeAssistantCard();
 
@@ -298,7 +298,7 @@ class _HomeAssistantCardState extends State<_HomeAssistantCard> {
         child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4)),
       );
 
-  /// Noch nicht gekoppelt: Adresse + Code.
+  /// Not paired yet: address + code.
   List<Widget> _pairForm() => [
         TextField(
           controller: _url,
@@ -324,10 +324,10 @@ class _HomeAssistantCardState extends State<_HomeAssistantCard> {
         ),
       ];
 
-  /// Gekoppelt: Testen + Trennen.
+  /// Paired: test + unpair.
   List<Widget> _pairedActions() => [
         const SizedBox(height: 4),
-        // Wrap statt Row: bei großer Schrift rutscht „Trennen“ in die nächste Zeile.
+        // Wrap instead of Row: with large type “Unpair” moves to the next line.
         Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
           _busy ? _spinner : PillButton(label: t.haTest, height: 46, onTap: _test),
           TextButton(
@@ -365,7 +365,7 @@ class _HomeAssistantCardState extends State<_HomeAssistantCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Kopfzeile: Tippen klappt auf/zu.
+              // Header row: tap to expand/collapse.
               Semantics(
                 button: true,
                 expanded: _open,
@@ -419,8 +419,8 @@ class _HomeAssistantCardState extends State<_HomeAssistantCard> {
   }
 }
 
-/// Sprung in die System-Einstellungen: dort stehen die Kategorien je Maschine
-/// (Läuft gerade · Gleich fertig · Fertig · Nachhaken).
+/// Shortcut to the system settings, which list the categories per machine
+/// (Running · Almost done · Done · Nudges).
 class _NotificationsRow extends StatelessWidget {
   const _NotificationsRow();
 

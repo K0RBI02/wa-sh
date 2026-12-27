@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Android 16: Live Updates (Chip in der Statusleiste) -->
+    <!-- Android 16: Live Updates (chip in the status bar) -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
     <application>
@@ -13,9 +13,9 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Restzeit-Anzeige für Waschmaschine und Trockner" />
+                android:value="Shows the time left for washer and dryer" />
         </service>
-        <!-- Widget für den Startbildschirm -->
+        <!-- Home screen widget -->
         <receiver
             android:name="de.k0rbi02.wash_live.WashWidget"
             android:exported="false"

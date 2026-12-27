@@ -1,1 +1,1 @@
-"""Tests der Home-Assistant-Integration wa:sh."""
+"""Tests of the wa:sh Home Assistant integration."""

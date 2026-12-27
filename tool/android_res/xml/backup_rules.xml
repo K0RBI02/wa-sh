@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 11 und älter: Programme und Läufe sichern, die verschlüsselten
-     HA-Kopplungsdaten nicht (der Schlüssel dazu liegt im Keystore und wird
-     nicht mitgesichert – nach einer Wiederherstellung wären sie unlesbar). -->
+<!-- Android 11 and older: back up programs and runs, but not the encrypted
+     HA pairing data (its key lives in the Keystore and isn't backed
+     up – after a restore the data would be unreadable). -->
 <full-backup-content>
     <include domain="sharedpref" path="."/>
     <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>

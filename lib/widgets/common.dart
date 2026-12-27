@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../l10n.dart';
 
-/// Die drei Linien oben (Schritt 1 / 2 / 3). Optional füllt sich das aktive
-/// Segment als Ladebalken.
+/// The three lines at the top (step 1 / 2 / 3). Optionally the active
+/// segment fills up as a progress bar.
 class StepBar extends StatelessWidget {
   const StepBar({super.key, required this.active, this.progress});
 
@@ -57,7 +57,7 @@ class StepBar extends StatelessWidget {
   }
 }
 
-/// Tippbare Fläche mit sauberer Semantik (statt Gesten auf Divs).
+/// Tappable area with proper semantics.
 class Tap extends StatelessWidget {
   const Tap({super.key, required this.onTap, required this.child, this.label, this.selected, this.radius = 999});
 
@@ -85,7 +85,7 @@ class Tap extends StatelessWidget {
   }
 }
 
-/// Der schwarze Pillen-Button aus der Vorlage.
+/// The black pill button.
 class PillButton extends StatelessWidget {
   const PillButton({super.key, required this.label, required this.onTap, this.icon, this.expand = false, this.height = 58});
 
@@ -125,7 +125,23 @@ class PillButton extends StatelessWidget {
   }
 }
 
-/// Zweizeiliger Nebenlink: „Doch nicht? / Zurück“.
+/// Large headline of a screen. Shrinks instead of overflowing if a language
+/// needs longer words.
+class Headline extends StatelessWidget {
+  const Headline(this.text, {super.key, this.size = 58});
+
+  final String text;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(text, style: display(size, C.of(context).ink)),
+      );
+}
+
+/// Two-line side link: “Changed your mind? / Back”.
 class SideLink extends StatelessWidget {
   const SideLink({super.key, required this.question, required this.action, required this.onTap});
 
@@ -157,7 +173,7 @@ class SideLink extends StatelessWidget {
   }
 }
 
-/// Runder Icon-Button (48 px).
+/// Round icon button (48 px).
 class RoundIcon extends StatelessWidget {
   const RoundIcon({
     super.key,
@@ -199,7 +215,7 @@ class RoundIcon extends StatelessWidget {
   }
 }
 
-/// Fließtext mit **fetten** Schlüsselwörtern: Teile in ** ** werden fett.
+/// Body text with **bold** keywords: parts in ** ** become bold.
 class RichBody extends StatelessWidget {
   const RichBody(this.text, {super.key, this.size = 19});
 

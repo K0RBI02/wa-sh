@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “Running” notification -->
+    <string name="wash_live_washer">Pralka</string>
+    <string name="wash_live_dryer">Suszarka</string>
+    <string name="wash_live_running">Pracuje</string>
+    <string name="wash_live_running_desc">Stałe powiadomienie z pozostałym czasem i postępem.</string>
+    <string name="wash_live_done_at">Koniec o %1$s · %2$s</string>
+    <string name="wash_live_minutes">%1$d min</string>
+    <string name="wash_live_already_done">Już gotowe</string>
+    <string name="wash_live_overview">Przegląd</string>
+
+    <!-- Home screen widget -->
+    <string name="wash_widget_description">Pralka i suszarka na jeden rzut oka</string>
+    <string name="wash_widget_wash">Pranie</string>
+    <string name="wash_widget_dry">Suszenie</string>
+    <string name="wash_widget_done_at">koniec %1$s</string>
+    <string name="wash_widget_done">Gotowe!</string>
+    <string name="wash_widget_collect">Idź po pranie</string>
+    <string name="wash_widget_free">wolna</string>
+    <string name="wash_widget_tap">Dotknij: włącz program 1</string>
+</resources>

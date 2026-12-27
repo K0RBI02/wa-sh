@@ -1,0 +1,150 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar wa:sh – 1/3",
+        "description": "Conecta la app wa:sh con Home Assistant. A continuación recibirás un código de vinculación para la app.",
+        "data": {
+          "name": "Nombre"
+        },
+        "data_description": {
+          "name": "Se usa como área y título, p. ej. «Lavadero»."
+        }
+      },
+      "expired": {
+        "title": "Código caducado",
+        "description": "Ningún teléfono se ha vinculado en 10 minutos. **Enviar** crea un código nuevo."
+      },
+      "pair": {
+        "title": "Configurar wa:sh – 2/3"
+      }
+    },
+    "progress": {
+      "pair": "Introduce este código en la app wa:sh:\n\n# {code}\n\n**App:** Menú → Mis programas → Home Assistant → introduce la dirección y el código, toca **Vincular**.\n\nEsta ventana espera y continúa sola en cuanto el teléfono esté vinculado. El código es válido durante {minutes} minutos."
+    },
+    "create_entry": {
+      "default": "## ✓ Vinculado – 3/3\n\nEl teléfono informa ahora a **{name}**. La lavadora y la secadora aparecen como dispositivos propios.\n\nPara vincular otro teléfono, usa **Configurar** en la entrada."
+    }
+  },
+  "options": {
+    "step": {
+      "expired": {
+        "title": "Código caducado",
+        "description": "Ningún teléfono se ha vinculado en 10 minutos. **Enviar** crea un código nuevo."
+      },
+      "pair": {
+        "title": "Vincular otro teléfono"
+      }
+    },
+    "progress": {
+      "pair": "Introduce este código en la app wa:sh:\n\n# {code}\n\n**App:** Menú → Mis programas → Home Assistant → introduce la dirección y el código, toca **Vincular**.\n\nEsta ventana espera y continúa sola en cuanto el teléfono esté vinculado. El código es válido durante {minutes} minutos."
+    },
+    "abort": {
+      "paired": "## ✓ Vinculado\n\nEl teléfono informa ahora a **{name}**."
+    }
+  },
+  "device": {
+    "wash": {
+      "name": "Lavadora"
+    },
+    "dry": {
+      "name": "Secadora"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "running": {
+        "name": "En marcha"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Estado",
+        "state": {
+          "idle": "Libre",
+          "running": "En marcha",
+          "finished": "Terminada"
+        }
+      },
+      "finish": {
+        "name": "Termina a las"
+      },
+      "remaining": {
+        "name": "Tiempo restante"
+      },
+      "progress": {
+        "name": "Progreso"
+      },
+      "program": {
+        "name": "Programa"
+      }
+    },
+    "select": {
+      "program_select": {
+        "name": "Programa a iniciar"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Iniciar"
+      },
+      "collect": {
+        "name": "Recogida"
+      }
+    }
+  },
+  "services": {
+    "start": {
+      "name": "Iniciar",
+      "description": "Inicia el temporizador de una máquina; la app lo recoge la próxima vez que se abra.",
+      "fields": {
+        "machine": {
+          "name": "Máquina",
+          "description": "Lavadora o secadora."
+        },
+        "program": {
+          "name": "Programa",
+          "description": "Nombre o número (1/2) de un programa de la app. Vacío: el seleccionado."
+        },
+        "minutes": {
+          "name": "Minutos",
+          "description": "Duración propia en lugar de un programa."
+        },
+        "config_entry_id": {
+          "name": "Entrada",
+          "description": "Solo es necesario si hay varios lavaderos."
+        }
+      }
+    },
+    "collect": {
+      "name": "Recogida",
+      "description": "Ropa recogida o temporizador cancelado: la máquina vuelve a estar libre.",
+      "fields": {
+        "machine": {
+          "name": "Máquina",
+          "description": "Lavadora o secadora."
+        },
+        "config_entry_id": {
+          "name": "Entrada",
+          "description": "Solo es necesario si hay varios lavaderos."
+        }
+      }
+    }
+  },
+  "selector": {
+    "machine": {
+      "options": {
+        "wash": "Lavadora",
+        "dry": "Secadora"
+      }
+    }
+  },
+  "exceptions": {
+    "no_entry": {
+      "message": "wa:sh no está configurado."
+    },
+    "unknown_program": {
+      "message": "Programa no encontrado. Abre primero la app para que envíe sus programas."
+    }
+  }
+}

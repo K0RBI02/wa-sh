@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12+: wie backup_rules.xml, für Cloud-Sicherung und Gerätewechsel. -->
+<!-- Android 12+: same as backup_rules.xml, for cloud backup and device transfer. -->
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="."/>
