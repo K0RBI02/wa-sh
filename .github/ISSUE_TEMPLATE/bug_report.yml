@@ -32,7 +32,7 @@ body:
     attributes:
       label: Versions
       description: wa:sh version (Releases or HACS), phone and OS version, Home Assistant version if relevant.
-      placeholder: wa:sh 0.6.0 · Fairphone 6, Android 16 · HA 2026.11
+      placeholder: wa:sh 0.7.0 · Fairphone 6, Android 16 · HA 2026.11
   - type: textarea
     id: diagnostics
     attributes:

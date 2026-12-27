@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 – unreleased
+## 0.7.0 – 2026-12-27
 
 ### App
 - **Eight languages**: Spanish, French, Italian, Dutch, Polish and Portuguese
